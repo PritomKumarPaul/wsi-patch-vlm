@@ -1,0 +1,193 @@
+{
+  "slide": "data/CMU-1.svs",
+  "slide_dimensions": [
+    46000,
+    32914
+  ],
+  "question": "Is there a clearly visible green or turquoise area in the supplied microscopy image or images? Start with Yes or No. If Yes, identify the patch number when multiple patches are shown, or briefly state where it appears when one image is shown. Base the answer only on visible color; do not infer an organ or diagnosis.",
+  "question_provenance": "Chosen after visual inspection of the 32 candidates; exploratory demonstration, not a blinded benchmark",
+  "virtual_grid": 1485,
+  "tissue_mask": "HSV S>35 and V<250, 3x3 opening, 5x5 closing",
+  "eligible_overview_tissue_fraction": 0.5,
+  "fragments": [
+    1,
+    6,
+    7,
+    2
+  ],
+  "candidates_per_fragment": 8,
+  "decoded_and_encoded_candidates": 32,
+  "patch_size_level0": 1024,
+  "encoder": "Kaiko ViT-S/16 pathology",
+  "encoder_weights_bytes": 86676336,
+  "encoder_parameters": 21665664,
+  "feature_dimension": 384,
+  "coverage_rule": "one candidate per fragment with highest overview tissue fraction; ties use earliest spatial shortlist index",
+  "diversity_rule": "one candidate per fragment maximizing sum of six pairwise cosine distances",
+  "diversity_combinations": 4096,
+  "diversity_score": 3.970878,
+  "coverage_indices": [
+    0,
+    8,
+    16,
+    24
+  ],
+  "diversity_indices": [
+    7,
+    14,
+    20,
+    25
+  ],
+  "green_hsv_rule": "hue 35..100, saturation >60, value <235 in OpenCV 8-bit HSV; descriptive proxy only",
+  "green_fractions_32": [
+    5e-06,
+    0.000998,
+    2.8e-05,
+    0.001411,
+    4e-06,
+    4e-06,
+    0.00589,
+    3e-06,
+    0.0,
+    0.002666,
+    0.000225,
+    0.00334,
+    2e-06,
+    0.004144,
+    1e-06,
+    0.004537,
+    2.1e-05,
+    0.010787,
+    5e-06,
+    0.0015,
+    0.01589,
+    7.2e-05,
+    2.2e-05,
+    1e-06,
+    4e-06,
+    0.004122,
+    1e-06,
+    0.000119,
+    0.002279,
+    1.9e-05,
+    6e-06,
+    0.001686
+  ],
+  "coverage_green_fractions": [
+    5e-06,
+    0.0,
+    2.1e-05,
+    4e-06
+  ],
+  "diversity_green_fractions": [
+    3e-06,
+    1e-06,
+    0.01589,
+    0.004122
+  ],
+  "focused_candidate_index": 20,
+  "focused_crop_xywh_in_candidate": [
+    279,
+    411,
+    384,
+    384
+  ],
+  "focused_crop_green_pixels": 6388,
+  "focused_crop_green_fraction": 0.043321,
+  "manual_visual_reference": {
+    "coverage": "No noticeable green/turquoise area in four displayed patches",
+    "diversity": "Candidate 20, shown as patch 3, has a noticeable green/turquoise area"
+  },
+  "qwen_model": "Qwen3-VL-2B-Instruct",
+  "qwen_patch_input_side": 384,
+  "qwen_calls": 4,
+  "qwen_answers": {
+    "coverage": {
+      "answer": "No",
+      "input_tokens": 672,
+      "image_grid_thw": [
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          24,
+          24
+        ]
+      ],
+      "generation_s": 16.43
+    },
+    "diversity": {
+      "answer": "No",
+      "input_tokens": 672,
+      "image_grid_thw": [
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          24,
+          24
+        ]
+      ],
+      "generation_s": 17.64
+    },
+    "candidate_full": {
+      "answer": "Yes",
+      "input_tokens": 222,
+      "image_grid_thw": [
+        [
+          1,
+          24,
+          24
+        ]
+      ],
+      "generation_s": 6.81
+    },
+    "focused_crop": {
+      "answer": "Yes, there is a clearly visible green or turquoise area in the supplied microscopy image. It appears as a distinct greenish-blue region in the center-right portion of the image, surrounding the pink-stained tissue.",
+      "input_tokens": 222,
+      "image_grid_thw": [
+        [
+          1,
+          24,
+          24
+        ]
+      ],
+      "generation_s": 27.62
+    }
+  },
+  "timing_s": {
+    "overview_and_grid": 0.3,
+    "read_32_patches": 0.81,
+    "encoder_load": 0.25,
+    "encode_32": 1.53,
+    "qwen_load": 4.36,
+    "total": 78.2
+  },
+  "limitations": "One slide; question selected post hoc; visible color task only; green color is not a pathology diagnosis; no Jetson Nano or GPT API"
+}

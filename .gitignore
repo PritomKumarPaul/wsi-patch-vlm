@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+# Original slides and model weights are downloaded by download_assets.py.
+data/
+models/
+outputs/
+# Hugging Face metadata if someone changes the download destination.
+.cache/
