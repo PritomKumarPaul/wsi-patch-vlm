@@ -1,7 +1,10 @@
 # Python 3.11 reference environment. Install PyTorch separately as described in README.
 accelerate==1.12.0
 huggingface-hub==0.36.0
+ipykernel==7.1.0
 matplotlib==3.10.8
+nbclient==0.11.0
+nbformat==5.11.1
 numpy==2.2.5
 opencv-python-headless==4.13.0.92
 openslide-python==1.4.6

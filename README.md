@@ -125,6 +125,8 @@ The script makes a 1,024-pixel level-0 grid, filters positions using an HSV and 
 
 The shortlist can miss a small tumor, so the report distinguishes candidate recall from ranking quality. Scores are uncalibrated similarity margins; a normal slide has no positive tumor mask and the mask cannot establish whether any high-ranking patch would be a false clinical diagnosis. The recorded two-pair results and selected patch montages are in [`examples/conchz_pilot/`](examples/conchz_pilot/README.md). This tiny size-selected subset is for pipeline development, not an accuracy claim. GPT and Nano are outside this pilot.
 
+For an executed, visual walkthrough of the full local stage, open [`camelyon_conchz_walkthrough.ipynb`](camelyon_conchz_walkthrough.ipynb) with the `wsi_vlm_clean` kernel. It shows real normal/tumor slide overviews, level-0 zooms and masks, HSV tissue filtering, the virtual grid and spatial shortlist, every prompt, CONCH-Z scoring, native-mask hit counts, selected patch galleries, and an overview map that separates ranking misses from areas outside the shortlist. It does not call Qwen or GPT. The notebook defaults to the shared dataset/model paths above; set `CAMELYON16_DATA` and `CONCHZ_MODEL_DIR` to use other locations. Run Jupyter from this repository directory so it can import `camelyon_conchz_pilot.py` and find the prompt JSON.
+
 ### Getting CONCH-Z access
 
 1. Sign in to a personal [Hugging Face account](https://huggingface.co/login).
