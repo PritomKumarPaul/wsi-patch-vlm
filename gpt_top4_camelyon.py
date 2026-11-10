@@ -1,4 +1,4 @@
-"""Ask GPT the same zero-shot question given to Qwen on CONCH-Z's top four.
+"""Ask GPT for a YES/NO verdict on CONCH-Z's top four patches.
 
 Reads recorded FP32 CONCH-Z rankings and the local CAMELYON16 slides. It
 recreates the exact four 512x512 PNG inputs using qwen_top4_camelyon.py's crop
@@ -31,10 +31,13 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_DATA = Path('/net/dsp/yyan7_vlm3d/vlm3d-challenge2026/camelyon16_subset_ppaul11')
 DEFAULT_REPORTS = [HERE / 'examples/top4_qwen_int8/topk_19_report.json',
                    HERE / 'examples/top4_qwen_int8/tumor105_report.json']
+LEGACY_QUESTION = ('These are four H&E-stained lymph-node tissue patches. '
+                   'Is metastatic carcinoma visible in at least one of the four patches? '
+                   'Reply with YES or NO on the first line. On the second line give one short visual reason. '
+                   'If you cannot decide, reply UNCERTAIN instead of guessing.')
 QUESTION = ('These are four H&E-stained lymph-node tissue patches. '
             'Is metastatic carcinoma visible in at least one of the four patches? '
-            'Reply with YES or NO on the first line. On the second line give one short visual reason. '
-            'If you cannot decide, reply UNCERTAIN instead of guessing.')
+            'Reply with exactly YES or NO. Do not explain.')
 PATCH_SIDE = 1024
 INPUT_SIDE = 512
 
@@ -135,8 +138,10 @@ def run(args, client=None):
     args.output.chmod(0o700)
     report_path = args.output / 'report.json'
     previous = json.loads(report_path.read_text()) if report_path.is_file() else None
-    if previous and (previous.get('model') != args.model or previous.get('question') != QUESTION):
-        raise ValueError('Existing report uses a different model or prompt; choose another --output')
+    if previous and previous.get('model') != args.model:
+        raise ValueError('Existing report uses a different model; choose another --output')
+    if previous and previous.get('question') not in (QUESTION, LEGACY_QUESTION):
+        raise ValueError('Existing report uses an unknown prompt; choose another --output')
     previous_by_slide = {item['slide']: item for item in previous['slides']} if previous else {}
     report = {
         'purpose': 'Zero-shot GPT yes/no check on FP32 CONCH-Z top-4 CAMELYON16 patches',
@@ -144,6 +149,7 @@ def run(args, client=None):
         'settings': {'top_k': 4, 'source_patch_size_level0': PATCH_SIDE,
                      'image_side': INPUT_SIDE, 'image_detail': 'high',
                      'mask_not_shown_to_model': True,
+                     'answer_format': 'YES or NO only',
                      'ground_truth_rule': 'YES if any of four patches has level-0 mask label 2'},
         'slides': [],
     }
@@ -172,6 +178,7 @@ def run(args, client=None):
                                    and old.get('source_report_sha256') == record['source_report_sha256']):
             record['gpt'] = old['gpt']
             record['matches_patch_set_ground_truth'] = old['matches_patch_set_ground_truth']
+            record['question_sent'] = old.get('question_sent', previous['question'])
         report['slides'].append(record)
         print(f'{entry["slide"]}: four patch PNGs ready; mask truth={truth}', flush=True)
     save_report(report_path, report)
@@ -201,7 +208,7 @@ def run(args, client=None):
         response = client.responses.create(
             model=args.model,
             input=[{'role': 'user', 'content': request_content(files)}],
-            max_output_tokens=256,
+            max_output_tokens=8,
             store=False,
         )
         raw = (response.output_text or '').strip()
@@ -221,6 +228,7 @@ def run(args, client=None):
                       'total_tokens': getattr(usage, 'total_tokens', None)},
             'request_seconds': round(time.perf_counter() - start, 3),
         }
+        record['question_sent'] = QUESTION
         record['matches_patch_set_ground_truth'] = parsed == record['patch_set_ground_truth']
         save_report(report_path, report)
         print(f'  truth={record["patch_set_ground_truth"]} GPT={parsed}', flush=True)

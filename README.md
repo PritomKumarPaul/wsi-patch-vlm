@@ -143,9 +143,9 @@ The reproducible scripts are `qwen_top4_camelyon.py`, `summarize_camelyon_topk.p
 `gpt_top4_camelyon.py` reads the same recorded FP32 CONCH-Z rankings used for
 the 20-slide Qwen test. For each slide it reconstructs four 1,024 × 1,024
 level-0 patches, resizes each to 512 × 512 with `cv2.INTER_AREA`, and sends
-the four separate PNGs in one Responses API request. It uses the **exact Qwen
-question** about whether metastatic carcinoma is visible in at least one
-patch, with YES/NO/UNCERTAIN and one short visual reason. It sends neither
+the four separate PNGs in one Responses API request. It asks the same
+zero-shot classification question as Qwen, but now instructs GPT to return
+**exactly YES or NO, without a reason**, and caps output at eight tokens. It sends neither
 the mask, slide class, score, nor filename. The mask is read from the recorded
 ranking report only to evaluate the answer afterward. The script defaults to
 one normal and one tumor slide so a first run is just two API requests.
@@ -175,6 +175,9 @@ mask-based agreement are written under ignored `outputs/gpt_top4_camelyon/`.
 Matching completed slide results are reused on later runs, so `--all` after
 the two-slide pilot requests only the remaining slides. Use a different
 `--output` directory if you want to repeat requests or compare models.
+The first two saved GPT answers used the older prompt that requested a short
+reason; their individual `question_sent` fields record that. New requests use
+the YES/NO-only prompt, also recorded per slide.
 The script reads the key via a hidden terminal prompt, holds it in the Python
 process only, and does not put it in command arguments, environment variables,
 the report, or Git. Run the command yourself in an interactive terminal;
@@ -189,6 +192,8 @@ is where the API account's recorded costs appear. Select the correct
 organization, project, and date range there. The two-call pilot used 2,624
 input and 56 output tokens, an estimated $0.00222 at the listed standard
 rates. Credits or account-specific pricing can change what is charged.
+Those calls spent most of their estimated cost on input tokens from the four
+images, so shorter answers give a modest saving while preserving the images.
 
 ### Getting CONCH-Z access
 
