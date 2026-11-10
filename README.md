@@ -1,5 +1,10 @@
 # WSI patch selection and local VLM demo
 
+**Current CAMELYON16 direction:** use CONCH-Z to rank tissue patches, send the
+top four from each slide to a visual model, and compare its zero-shot YES/NO
+answer with the provided tumor mask. We are no longer targeting Jetson Nano.
+The local stage should still be reasonably fast and compute-efficient.
+
 A small, reproducible computer vision experiment on one public whole-slide image (WSI). It reads a low-resolution overview, filters blank background, decodes a limited number of tissue patches, uses a pretrained **Kaiko ViT-S/16 vision encoder** to choose four diverse patches, and asks a local **Qwen3-VL-2B-Instruct** visual question. It also compares four-patch and focused single-patch Qwen inputs.
 
 This is an exploratory pipeline check, **not** a diagnostic system or an accuracy benchmark. The question was chosen after inspecting the candidate patches. GPT API and Jetson Nano were not used. The final VLM is called for every Qwen-enabled run; the local stage selects what to send.
@@ -131,14 +136,56 @@ For an executed, visual walkthrough of the full local stage, open [`camelyon_con
 
 The original bounded download completed all **20 planned slides** (10 normal, 10 tumor; 20.433 GB). With the same fixed CONCH-Z ranking procedure, top 4 included a tumor-mask-overlapping patch on all 10 tumor slides in this exploratory subset; top 8 did likewise. Top 4 covered only a median **5.5%** of tumor-mask area in a low-resolution overview, so a slide hit does not imply full lesion coverage. Reducing the local candidate budget to 64 or 32 would have missed two or five tumor slides, respectively. Local Qwen3-VL-2B-Instruct answered the top-4 yes/no question correctly on 8/10 tumor sets and 5/10 normal sets. A training-free INT8 weight-storage reference for CONCH-Z's vision Linear layers kept the same top-four set on 19/20 slides and the same tumor-mask hit counts on 20/20; it is not an optimized deployment benchmark.
 
-The reproducible scripts are `qwen_top4_camelyon.py`, `summarize_camelyon_topk.py`, `sweep_camelyon_budget.py`, `conchz_int8_fidelity.py`, and `plot_top4_summary.py`. Exact reports, selected input montages, commands, and limitations are in [`examples/top4_qwen_int8/`](examples/top4_qwen_int8/README.md). All model inference used existing local files; no GPT request or Nano deployment was made.
+The reproducible scripts are `qwen_top4_camelyon.py`, `summarize_camelyon_topk.py`, `sweep_camelyon_budget.py`, `conchz_int8_fidelity.py`, and `plot_top4_summary.py`. Exact reports, selected input montages, commands, and limitations are in [`examples/top4_qwen_int8/`](examples/top4_qwen_int8/README.md). Qwen used the original FP32 CONCH-Z top-four selections. The INT8 ranking-fidelity test was separate; Qwen was not rerun on INT8-selected patches.
+
+### Swap Qwen for GPT on the same four patches
+
+`gpt_top4_camelyon.py` reads the same recorded FP32 CONCH-Z rankings used for
+the 20-slide Qwen test. For each slide it reconstructs four 1,024 × 1,024
+level-0 patches, resizes each to 512 × 512 with `cv2.INTER_AREA`, and sends
+the four separate PNGs in one Responses API request. It uses the **exact Qwen
+question** about whether metastatic carcinoma is visible in at least one
+patch, with YES/NO/UNCERTAIN and one short visual reason. It sends neither
+the mask, slide class, score, nor filename. The mask is read from the recorded
+ranking report only to evaluate the answer afterward. The script defaults to
+one normal and one tumor slide so a first run is just two API requests.
+
+Use the existing `vlm_clean` environment on this machine; it already has
+OpenSlide, OpenCV, Pillow, and the OpenAI Python SDK:
+
+```bash
+cd '/home/ppaul11/computer vision/wsi-patch-vlm'
+conda activate vlm_clean
+
+# Prepare the actual images and report without a key, network request, or cost.
+python gpt_top4_camelyon.py --slides normal_004 tumor_081 --dry-run
+
+# In your own interactive SSH terminal, make exactly two API requests.
+# Python asks for the key with hidden input after preparing the images.
+python gpt_top4_camelyon.py --slides normal_004 tumor_081
+
+# Later, to compare all 20 recorded slide sets (20 API requests):
+python gpt_top4_camelyon.py --all
+```
+
+The default API model is `gpt-5.4-mini`; use `--model` to choose another
+image-capable model available to your account. Input images, source report
+hashes, the exact question, raw responses, parsed answers, usage tokens, and
+mask-based agreement are written under ignored `outputs/gpt_top4_camelyon/`.
+Matching completed slide results are reused on later runs, so `--all` after
+the two-slide pilot requests only the remaining slides. Use a different
+`--output` directory if you want to repeat requests or compare models.
+The script reads the key via a hidden terminal prompt, holds it in the Python
+process only, and does not put it in command arguments, environment variables,
+the report, or Git. Run the command yourself in an interactive terminal;
+there is no need to show the key in chat. No GPT result has been recorded yet.
 
 ### Getting CONCH-Z access
 
 1. Sign in to a personal [Hugging Face account](https://huggingface.co/login).
 2. Open [MahmoodLab/CONCH-Z](https://huggingface.co/MahmoodLab/CONCH-Z) **in your browser**. Read its CC-BY-NC-ND 4.0 research terms, fill any required fields, and click the access-request/agree button. Hugging Face requires the gated-model request to be made in the browser. If approval is manual, wait until the model page says you have access.
 3. Run `hf auth whoami` in the project environment. If it shows the same account that received access, no new login is needed. Otherwise, create a personal **read** token in [Hugging Face token settings](https://huggingface.co/settings/tokens), run `hf auth login`, and confirm with `hf auth whoami`. Do not put the token in the notebook or Git repository.
-4. After access is granted, download the model outside Git: `hf download MahmoodLab/CONCH-Z --local-dir /path/to/conch_z`. The [official quickstart](https://github.com/mahmoodlab/LIMIT#loading-the-model) uses `AutoModel.from_pretrained(..., trust_remote_code=True)`, `model.eval_transform` for 448 × 448 patches, and `model.encode_image`/`model.encode_text` for comparable embeddings. This model is for the workstation experiment; its 418M parameters make Nano deployment a separate engineering question.
+4. After access is granted, download the model outside Git: `hf download MahmoodLab/CONCH-Z --local-dir /path/to/conch_z`. The [official quickstart](https://github.com/mahmoodlab/LIMIT#loading-the-model) uses `AutoModel.from_pretrained(..., trust_remote_code=True)`, `model.eval_transform` for 448 × 448 patches, and `model.encode_image`/`model.encode_text` for comparable embeddings. This model is for the workstation experiment; its 418M parameters motivate the separate efficiency work.
 
 ### Source and model terms
 
