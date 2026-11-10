@@ -219,9 +219,26 @@ def status(dest, plan, check_md5=False):
           f"{plan['planned_bytes'] / 1e9:.3f} GB of {plan['budget_bytes'] / 1e9:.1f} GB cap")
     print(f"Size-complete files: {len(complete)}/{len(plan['files'])}; "
           f"partial files: {len(partial)}; on disk: {used_bytes(dest) / 1e9:.3f} GB")
+    file_sizes = {item["key"]: item["size"] for item in plan["files"]}
+    slides_done = {label: 0 for label in ("normal", "tumor")}
+    for slide in plan["selected_slides"]:
+        image_key = slide["keys"][0]
+        image_path = dest / relative_path(image_key)
+        if image_path.is_file() and image_path.stat().st_size == file_sizes[image_key]:
+            slides_done[slide["label"]] += 1
+    print(f"Slides complete: {sum(slides_done.values())}/20 "
+          f"(normal {slides_done['normal']}/10, tumor {slides_done['tumor']}/10)")
     if partial:
         print("Partial:", ", ".join(partial))
     print("Stop requested:", (dest / "STOP").exists())
+    with (dest / ".download.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            running = False
+            fcntl.flock(lock, fcntl.LOCK_UN)
+        except BlockingIOError:
+            running = True
+    print("Downloader running:", running)
     return len(complete)
 
 
