@@ -1,0 +1,920 @@
+{
+  "purpose": "Retrospective exploratory threshold replay; no new GPT call",
+  "feature_cache": "/home/ppaul11/computer vision/wsi-patch-vlm/outputs/conchz_top4_features/manifest.json",
+  "feature_sha256": "03adf7a1c2d8db573450b2455fa86f11b9b006017d3392a0368c3f7016a3e52a",
+  "gpt_report_sha256": "1b81b6ea2bdf6ad73fa12f689a772339cb9fc70cdcf3368fcf1ee8e7d666b5ec",
+  "ranking_report_sha256": {
+    "/home/ppaul11/computer vision/wsi-patch-vlm/examples/top4_qwen_int8/topk_19_report.json": "8a23c863c4b06c86f460bce9c2dc63a519733e310a0680803b0ea84958b589fb",
+    "/home/ppaul11/computer vision/wsi-patch-vlm/examples/top4_qwen_int8/tumor105_report.json": "02cc68e1427fb34758410b014974d3d0eed65c8778095f2284c3776562f874dc"
+  },
+  "margin_definition": "cosine(tumor prompt class) minus cosine(normal prompt class)",
+  "decision_score": "maximum of four selected patch margins",
+  "truth": "YES iff any of four submitted patches overlaps native tumor mask label 2",
+  "local_zero_rule": "YES iff score > 0; zero is equal relative prompt similarity, not a probability",
+  "local_zero_confusion": {
+    "true_positive": 10,
+    "false_negative": 0,
+    "false_positive": 1,
+    "true_negative": 9
+  },
+  "always_gpt_confusion": {
+    "true_positive": 9,
+    "false_negative": 1,
+    "false_positive": 5,
+    "true_negative": 5
+  },
+  "zero_threshold_gate": {
+    "threshold": 0.0,
+    "calls": 11,
+    "skipped": 9,
+    "skipped_tumor_slides": [],
+    "correct": 19,
+    "confusion": {
+      "true_positive": 9,
+      "false_negative": 1,
+      "false_positive": 0,
+      "true_negative": 10
+    },
+    "slides": [
+      {
+        "slide": "normal_004",
+        "mask_truth": "NO",
+        "top1_margin": -0.04170292615890503,
+        "top4_margins": [
+          -0.04170292615890503,
+          -0.05823993682861328,
+          -0.08608284592628479,
+          -0.09399890899658203
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with YES or NO on the first line. On the second line give one short visual reason. If you cannot decide, reply UNCERTAIN instead of guessing.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_016",
+        "mask_truth": "NO",
+        "top1_margin": 0.0027123093605041504,
+        "top4_margins": [
+          0.0027123093605041504,
+          -0.03661525249481201,
+          -0.05339401960372925,
+          -0.05876624584197998
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "NO",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_019",
+        "mask_truth": "NO",
+        "top1_margin": -0.06894993782043457,
+        "top4_margins": [
+          -0.06894993782043457,
+          -0.08906477689743042,
+          -0.09725946187973022,
+          -0.10167646408081055
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "NO",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_021",
+        "mask_truth": "NO",
+        "top1_margin": -0.06605398654937744,
+        "top4_margins": [
+          -0.06605398654937744,
+          -0.09797710180282593,
+          -0.09821850061416626,
+          -0.09887126088142395
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_042",
+        "mask_truth": "NO",
+        "top1_margin": -0.07895177602767944,
+        "top4_margins": [
+          -0.07895177602767944,
+          -0.12050110101699829,
+          -0.1218574047088623,
+          -0.12204426527023315
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "NO",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_103",
+        "mask_truth": "NO",
+        "top1_margin": -0.0771586000919342,
+        "top4_margins": [
+          -0.0771586000919342,
+          -0.07750093936920166,
+          -0.07973229885101318,
+          -0.09018117189407349
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_108",
+        "mask_truth": "NO",
+        "top1_margin": -0.08795005083084106,
+        "top4_margins": [
+          -0.08795005083084106,
+          -0.08916157484054565,
+          -0.10184884071350098,
+          -0.10467174649238586
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_116",
+        "mask_truth": "NO",
+        "top1_margin": -0.07597795128822327,
+        "top4_margins": [
+          -0.07597795128822327,
+          -0.08022341132164001,
+          -0.08811801671981812,
+          -0.09101000428199768
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "NO",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_141",
+        "mask_truth": "NO",
+        "top1_margin": -0.08654198050498962,
+        "top4_margins": [
+          -0.08654198050498962,
+          -0.09423249959945679,
+          -0.09428083896636963,
+          -0.09594905376434326
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "NO",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "normal_150",
+        "mask_truth": "NO",
+        "top1_margin": -0.00048345327377319336,
+        "top4_margins": [
+          -0.00048345327377319336,
+          -0.052378177642822266,
+          -0.05948418378829956,
+          -0.07532161474227905
+        ],
+        "local_zero_answer": "NO",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": false,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "tumor_075",
+        "mask_truth": "YES",
+        "top1_margin": 0.146376371383667,
+        "top4_margins": [
+          0.146376371383667,
+          0.13325488567352295,
+          0.09840220212936401,
+          0.06370699405670166
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      },
+      {
+        "slide": "tumor_081",
+        "mask_truth": "YES",
+        "top1_margin": 0.005035519599914551,
+        "top4_margins": [
+          0.005035519599914551,
+          0.0007322430610656738,
+          -0.04864218831062317,
+          -0.05921274423599243
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with YES or NO on the first line. On the second line give one short visual reason. If you cannot decide, reply UNCERTAIN instead of guessing.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      },
+      {
+        "slide": "tumor_082",
+        "mask_truth": "YES",
+        "top1_margin": 0.11319071054458618,
+        "top4_margins": [
+          0.11319071054458618,
+          0.07713979482650757,
+          0.07565820217132568,
+          0.07402145862579346
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      },
+      {
+        "slide": "tumor_084",
+        "mask_truth": "YES",
+        "top1_margin": 0.10058748722076416,
+        "top4_margins": [
+          0.10058748722076416,
+          0.08897542953491211,
+          0.07650196552276611,
+          -0.0035640597343444824
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      },
+      {
+        "slide": "tumor_087",
+        "mask_truth": "YES",
+        "top1_margin": 0.01194906234741211,
+        "top4_margins": [
+          0.01194906234741211,
+          -0.08635756373405457,
+          -0.0924597978591919,
+          -0.10136857628822327
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "NO",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "NO"
+      },
+      {
+        "slide": "tumor_091",
+        "mask_truth": "YES",
+        "top1_margin": 0.13369238376617432,
+        "top4_margins": [
+          0.13369238376617432,
+          0.08120006322860718,
+          0.06737059354782104,
+          0.051749467849731445
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      },
+      {
+        "slide": "tumor_093",
+        "mask_truth": "YES",
+        "top1_margin": 0.0535740852355957,
+        "top4_margins": [
+          0.0535740852355957,
+          0.02702423930168152,
+          0.008661419153213501,
+          -0.01006317138671875
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      },
+      {
+        "slide": "tumor_096",
+        "mask_truth": "YES",
+        "top1_margin": 0.13435256481170654,
+        "top4_margins": [
+          0.13435256481170654,
+          0.07913905382156372,
+          0.06639969348907471,
+          -0.07417625188827515
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      },
+      {
+        "slide": "tumor_105",
+        "mask_truth": "YES",
+        "top1_margin": 0.06898236274719238,
+        "top4_margins": [
+          0.06898236274719238,
+          0.061759769916534424,
+          0.06108507513999939,
+          0.04108428955078125
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      },
+      {
+        "slide": "tumor_107",
+        "mask_truth": "YES",
+        "top1_margin": 0.06667900085449219,
+        "top4_margins": [
+          0.06667900085449219,
+          -0.03456997871398926,
+          -0.04220086336135864,
+          -0.048748016357421875
+        ],
+        "local_zero_answer": "YES",
+        "gpt_answer": "YES",
+        "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+        "call_gpt": true,
+        "gate_answer": "YES"
+      }
+    ]
+  },
+  "threshold_examples": [
+    {
+      "threshold": -0.02,
+      "calls": 12,
+      "skipped": 8,
+      "skipped_tumor_slides": [],
+      "correct": 18,
+      "confusion": {
+        "true_positive": 9,
+        "false_negative": 1,
+        "false_positive": 1,
+        "true_negative": 9
+      }
+    },
+    {
+      "threshold": -0.01,
+      "calls": 12,
+      "skipped": 8,
+      "skipped_tumor_slides": [],
+      "correct": 18,
+      "confusion": {
+        "true_positive": 9,
+        "false_negative": 1,
+        "false_positive": 1,
+        "true_negative": 9
+      }
+    },
+    {
+      "threshold": 0.0,
+      "calls": 11,
+      "skipped": 9,
+      "skipped_tumor_slides": [],
+      "correct": 19,
+      "confusion": {
+        "true_positive": 9,
+        "false_negative": 1,
+        "false_positive": 0,
+        "true_negative": 10
+      }
+    },
+    {
+      "threshold": 0.003,
+      "calls": 10,
+      "skipped": 10,
+      "skipped_tumor_slides": [],
+      "correct": 19,
+      "confusion": {
+        "true_positive": 9,
+        "false_negative": 1,
+        "false_positive": 0,
+        "true_negative": 10
+      }
+    },
+    {
+      "threshold": 0.01,
+      "calls": 9,
+      "skipped": 11,
+      "skipped_tumor_slides": [
+        "tumor_081"
+      ],
+      "correct": 18,
+      "confusion": {
+        "true_positive": 8,
+        "false_negative": 2,
+        "false_positive": 0,
+        "true_negative": 10
+      }
+    },
+    {
+      "threshold": 0.02,
+      "calls": 8,
+      "skipped": 12,
+      "skipped_tumor_slides": [
+        "tumor_081",
+        "tumor_087"
+      ],
+      "correct": 18,
+      "confusion": {
+        "true_positive": 8,
+        "false_negative": 2,
+        "false_positive": 0,
+        "true_negative": 10
+      }
+    }
+  ],
+  "leave_one_out_midpoint_local": {
+    "method": "leave-one-slide-out midpoint of training max normal and min tumor",
+    "correct": 18,
+    "slides": [
+      {
+        "slide": "normal_004",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "normal_016",
+        "threshold": 0.0022760331630706787,
+        "truth": "NO",
+        "answer": "YES",
+        "correct": false
+      },
+      {
+        "slide": "normal_019",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "normal_021",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "normal_042",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "normal_103",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "normal_108",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "normal_116",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "normal_141",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "normal_150",
+        "threshold": 0.0038739144802093506,
+        "truth": "NO",
+        "answer": "NO",
+        "correct": true
+      },
+      {
+        "slide": "tumor_075",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      },
+      {
+        "slide": "tumor_081",
+        "threshold": 0.00733068585395813,
+        "truth": "YES",
+        "answer": "NO",
+        "correct": false
+      },
+      {
+        "slide": "tumor_082",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      },
+      {
+        "slide": "tumor_084",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      },
+      {
+        "slide": "tumor_087",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      },
+      {
+        "slide": "tumor_091",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      },
+      {
+        "slide": "tumor_093",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      },
+      {
+        "slide": "tumor_096",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      },
+      {
+        "slide": "tumor_105",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      },
+      {
+        "slide": "tumor_107",
+        "threshold": 0.0038739144802093506,
+        "truth": "YES",
+        "answer": "YES",
+        "correct": true
+      }
+    ]
+  },
+  "slides": [
+    {
+      "slide": "normal_004",
+      "mask_truth": "NO",
+      "top1_margin": -0.04170292615890503,
+      "top4_margins": [
+        -0.04170292615890503,
+        -0.05823993682861328,
+        -0.08608284592628479,
+        -0.09399890899658203
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with YES or NO on the first line. On the second line give one short visual reason. If you cannot decide, reply UNCERTAIN instead of guessing.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_016",
+      "mask_truth": "NO",
+      "top1_margin": 0.0027123093605041504,
+      "top4_margins": [
+        0.0027123093605041504,
+        -0.03661525249481201,
+        -0.05339401960372925,
+        -0.05876624584197998
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "NO",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_019",
+      "mask_truth": "NO",
+      "top1_margin": -0.06894993782043457,
+      "top4_margins": [
+        -0.06894993782043457,
+        -0.08906477689743042,
+        -0.09725946187973022,
+        -0.10167646408081055
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "NO",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_021",
+      "mask_truth": "NO",
+      "top1_margin": -0.06605398654937744,
+      "top4_margins": [
+        -0.06605398654937744,
+        -0.09797710180282593,
+        -0.09821850061416626,
+        -0.09887126088142395
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_042",
+      "mask_truth": "NO",
+      "top1_margin": -0.07895177602767944,
+      "top4_margins": [
+        -0.07895177602767944,
+        -0.12050110101699829,
+        -0.1218574047088623,
+        -0.12204426527023315
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "NO",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_103",
+      "mask_truth": "NO",
+      "top1_margin": -0.0771586000919342,
+      "top4_margins": [
+        -0.0771586000919342,
+        -0.07750093936920166,
+        -0.07973229885101318,
+        -0.09018117189407349
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_108",
+      "mask_truth": "NO",
+      "top1_margin": -0.08795005083084106,
+      "top4_margins": [
+        -0.08795005083084106,
+        -0.08916157484054565,
+        -0.10184884071350098,
+        -0.10467174649238586
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_116",
+      "mask_truth": "NO",
+      "top1_margin": -0.07597795128822327,
+      "top4_margins": [
+        -0.07597795128822327,
+        -0.08022341132164001,
+        -0.08811801671981812,
+        -0.09101000428199768
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "NO",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_141",
+      "mask_truth": "NO",
+      "top1_margin": -0.08654198050498962,
+      "top4_margins": [
+        -0.08654198050498962,
+        -0.09423249959945679,
+        -0.09428083896636963,
+        -0.09594905376434326
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "NO",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "normal_150",
+      "mask_truth": "NO",
+      "top1_margin": -0.00048345327377319336,
+      "top4_margins": [
+        -0.00048345327377319336,
+        -0.052378177642822266,
+        -0.05948418378829956,
+        -0.07532161474227905
+      ],
+      "local_zero_answer": "NO",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": false,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "tumor_075",
+      "mask_truth": "YES",
+      "top1_margin": 0.146376371383667,
+      "top4_margins": [
+        0.146376371383667,
+        0.13325488567352295,
+        0.09840220212936401,
+        0.06370699405670166
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    },
+    {
+      "slide": "tumor_081",
+      "mask_truth": "YES",
+      "top1_margin": 0.005035519599914551,
+      "top4_margins": [
+        0.005035519599914551,
+        0.0007322430610656738,
+        -0.04864218831062317,
+        -0.05921274423599243
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with YES or NO on the first line. On the second line give one short visual reason. If you cannot decide, reply UNCERTAIN instead of guessing.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    },
+    {
+      "slide": "tumor_082",
+      "mask_truth": "YES",
+      "top1_margin": 0.11319071054458618,
+      "top4_margins": [
+        0.11319071054458618,
+        0.07713979482650757,
+        0.07565820217132568,
+        0.07402145862579346
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    },
+    {
+      "slide": "tumor_084",
+      "mask_truth": "YES",
+      "top1_margin": 0.10058748722076416,
+      "top4_margins": [
+        0.10058748722076416,
+        0.08897542953491211,
+        0.07650196552276611,
+        -0.0035640597343444824
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    },
+    {
+      "slide": "tumor_087",
+      "mask_truth": "YES",
+      "top1_margin": 0.01194906234741211,
+      "top4_margins": [
+        0.01194906234741211,
+        -0.08635756373405457,
+        -0.0924597978591919,
+        -0.10136857628822327
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "NO",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "NO"
+    },
+    {
+      "slide": "tumor_091",
+      "mask_truth": "YES",
+      "top1_margin": 0.13369238376617432,
+      "top4_margins": [
+        0.13369238376617432,
+        0.08120006322860718,
+        0.06737059354782104,
+        0.051749467849731445
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    },
+    {
+      "slide": "tumor_093",
+      "mask_truth": "YES",
+      "top1_margin": 0.0535740852355957,
+      "top4_margins": [
+        0.0535740852355957,
+        0.02702423930168152,
+        0.008661419153213501,
+        -0.01006317138671875
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    },
+    {
+      "slide": "tumor_096",
+      "mask_truth": "YES",
+      "top1_margin": 0.13435256481170654,
+      "top4_margins": [
+        0.13435256481170654,
+        0.07913905382156372,
+        0.06639969348907471,
+        -0.07417625188827515
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    },
+    {
+      "slide": "tumor_105",
+      "mask_truth": "YES",
+      "top1_margin": 0.06898236274719238,
+      "top4_margins": [
+        0.06898236274719238,
+        0.061759769916534424,
+        0.06108507513999939,
+        0.04108428955078125
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    },
+    {
+      "slide": "tumor_107",
+      "mask_truth": "YES",
+      "top1_margin": 0.06667900085449219,
+      "top4_margins": [
+        0.06667900085449219,
+        -0.03456997871398926,
+        -0.04220086336135864,
+        -0.048748016357421875
+      ],
+      "local_zero_answer": "YES",
+      "gpt_answer": "YES",
+      "gpt_prompt": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with exactly YES or NO. Do not explain.",
+      "call_gpt": true,
+      "gate_answer": "YES"
+    }
+  ],
+  "limitations": [
+    "20 size-selected CAMELYON16 training slides, not an independent test set",
+    "Thresholds and replay use these same slides and recorded GPT answers",
+    "A zero margin is not calibrated diagnostic confidence",
+    "Future slides may have tumor missed before patch ranking"
+  ]
+}

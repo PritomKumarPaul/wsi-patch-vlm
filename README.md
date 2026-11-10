@@ -182,19 +182,32 @@ the YES/NO-only prompt, also recorded per slide.
 The script reads the key via a hidden terminal prompt, holds it in the Python
 process only, and does not put it in command arguments, environment variables,
 the report, or Git. Run the command yourself in an interactive terminal;
-there is no need to show the key in chat. The first two GPT results are saved
-locally under ignored `outputs/`; they are not yet a full evaluation.
+there is no need to show the key in chat. The 20 recorded GPT results are saved
+locally under ignored `outputs/`; they remain an exploratory small-subset check.
 
 For billing, the local `report.json` records response token usage, including
 cached-input and reasoning-output token counts when the API returns them. A
 local estimate uses the [published model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini),
 but the [OpenAI Platform Usage dashboard](https://platform.openai.com/settings/organization/usage)
 is where the API account's recorded costs appear. Select the correct
-organization, project, and date range there. The two-call pilot used 2,624
-input and 56 output tokens, an estimated $0.00222 at the listed standard
+organization, project, and date range there. The 20-call run used 25,844
+input and 176 output tokens, an estimated $0.020175 at the listed standard
 rates. Credits or account-specific pricing can change what is charged.
 Those calls spent most of their estimated cost on input tokens from the four
 images, so shorter answers give a modest saving while preserving the images.
+
+### Cached features and an exploratory no-call threshold
+
+`cache_conchz_top4_features.py` caches the FP32 CONCH-Z embeddings of the 80
+previously selected patches locally. The cache is about 234 KB compressed and
+reproduces their archived score margins. The
+[`distribution figure`](examples/top4_gate/margin_distribution.png) extends the
+notebook's ranked-score plot to all 20 slides. A zero-margin rule would have
+answered nine slide sets NO locally, leaving 11 GPT calls and no skipped tumor
+slide in this retrospective sample. The complete method, threshold sweep,
+near-boundary figure, and limitations are in
+[`examples/top4_gate/`](examples/top4_gate/README.md). A new slide still needs
+local CONCH-Z inference, and the gate needs independent-slide validation.
 
 ### Getting CONCH-Z access
 

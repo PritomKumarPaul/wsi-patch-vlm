@@ -8,6 +8,8 @@ they are never sent to GPT. No model or dataset download is performed.
 The API key is requested with getpass in the user's terminal only when a live
 request is about to be made. Do not pass it on the command line or paste it into
 this chat. Use --dry-run to inspect inputs and the request plan without a key.
+Optional --skip-below-margin 0 locally answers NO when no selected patch is
+more similar to the tumor prompt than the normal prompt. This is exploratory.
 """
 
 import argparse
@@ -142,14 +144,19 @@ def run(args, client=None):
         raise ValueError('Existing report uses a different model; choose another --output')
     if previous and previous.get('question') not in (QUESTION, LEGACY_QUESTION):
         raise ValueError('Existing report uses an unknown prompt; choose another --output')
+    gate_threshold = getattr(args, 'skip_below_margin', None)
+    if previous and previous.get('gate_threshold') != gate_threshold:
+        raise ValueError('Existing report uses a different gate threshold; choose another --output')
     previous_by_slide = {item['slide']: item for item in previous['slides']} if previous else {}
     report = {
         'purpose': 'Zero-shot GPT yes/no check on FP32 CONCH-Z top-4 CAMELYON16 patches',
         'model': args.model, 'question': QUESTION, 'dry_run': args.dry_run,
+        'gate_threshold': gate_threshold,
         'settings': {'top_k': 4, 'source_patch_size_level0': PATCH_SIDE,
                      'image_side': INPUT_SIDE, 'image_detail': 'high',
                      'mask_not_shown_to_model': True,
                      'answer_format': 'YES or NO only',
+                     'gate_rule': 'local NO when max top-four CONCH-Z margin <= threshold; otherwise ask GPT',
                      'ground_truth_rule': 'YES if any of four patches has level-0 mask label 2'},
         'slides': [],
     }
@@ -157,11 +164,14 @@ def run(args, client=None):
         slide_path = args.data / 'images' / f'{entry["slide"]}.tif'
         if not slide_path.is_file():
             raise FileNotFoundError(slide_path)
-        files = make_inputs(slide_path, entry['top4'], args.output / entry['slide'])
+        top1_margin = max(float(p['score_margin']) for p in entry['top4'])
+        skip = gate_threshold is not None and top1_margin <= gate_threshold
+        files = [] if skip else make_inputs(slide_path, entry['top4'], args.output / entry['slide'])
         truth = 'YES' if any(p['tumor_hit'] for p in entry['top4']) else 'NO'
         record = {
             'slide': entry['slide'],
             'known_slide_class': entry['known_slide_class'],
+            'top1_margin': top1_margin,
             'patch_set_ground_truth': truth,
             'top4_mask_positive_count': sum(bool(p['tumor_hit']) for p in entry['top4']),
             'selected_patches': [{key: p[key] for key in
@@ -173,22 +183,32 @@ def run(args, client=None):
             'input_files': [str(path.relative_to(args.output)) for path in files],
             'input_sha256': [sha256(path) for path in files],
         }
+        if skip:
+            record['local_gate'] = {'answer': 'NO', 'threshold': gate_threshold,
+                                    'reason': 'top1 CONCH-Z margin <= threshold'}
+            record['matches_patch_set_ground_truth'] = truth == 'NO'
         old = previous_by_slide.get(entry['slide'])
-        if old and 'gpt' in old and (old.get('input_sha256') == record['input_sha256']
+        if not skip and old and 'gpt' in old and (old.get('input_sha256') == record['input_sha256']
                                    and old.get('source_report_sha256') == record['source_report_sha256']):
             record['gpt'] = old['gpt']
             record['matches_patch_set_ground_truth'] = old['matches_patch_set_ground_truth']
             record['question_sent'] = old.get('question_sent', previous['question'])
         report['slides'].append(record)
-        print(f'{entry["slide"]}: four patch PNGs ready; mask truth={truth}', flush=True)
+        status = 'local NO; no API input prepared' if skip else 'four patch PNGs ready'
+        print(f'{entry["slide"]}: {status}; mask truth={truth}', flush=True)
     save_report(report_path, report)
+    local_count = sum('local_gate' in item for item in report['slides'])
+    completed_count = sum('gpt' in item for item in report['slides'])
+    pending_count = len(report['slides']) - local_count - completed_count
+    print(f'Plan: {local_count} local NO, {completed_count} reused GPT, '
+          f'{pending_count} GPT calls pending', flush=True)
     if args.dry_run:
         print(f'Dry run: no key requested, no API call. Plan: {report_path}')
         return report
 
-    pending = [item for item in report['slides'] if 'gpt' not in item]
+    pending = [item for item in report['slides'] if 'gpt' not in item and 'local_gate' not in item]
     if not pending:
-        print(f'All selected slides already have matching GPT results in {report_path}; no key needed')
+        print(f'No GPT calls pending in {report_path}; no key needed')
         return report
 
     if client is None:
@@ -244,8 +264,10 @@ def parse_args():
     parser.add_argument('--model', default='gpt-5.4-mini', help='Vision-capable Responses API model')
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument('--slides', nargs='+', metavar='SLIDE', help='Exact slide IDs from reports')
-    choice.add_argument('--all', action='store_true', help='Run all slides in reports (20 API calls)')
+    choice.add_argument('--all', action='store_true', help='Run all slides in reports; calls depend on resume and gate')
     parser.add_argument('--dry-run', action='store_true', help='Prepare inputs without prompting for a key or calling API')
+    parser.add_argument('--skip-below-margin', type=float, default=None,
+                        help='Optional local NO gate on max top-4 CONCH-Z margin; use 0 for exploratory zero rule')
     return parser.parse_args()
 
 
