@@ -69,6 +69,7 @@ download_camelyon16_subset.py  Bounded annotated CAMELYON16 subset downloader
 prompts_camelyon16.json        Paired tumor/normal CONCH-Z prompt templates
 verify_reference.py     Compare new results with the recorded run
 examples/               Small recorded report and presentation pipeline figure
+examples/camelyon16_subset_manifest.json  Exact 20-slide public file list and MD5s
 requirements.txt        Python dependencies except PyTorch
 ```
 
@@ -80,6 +81,9 @@ The code was extracted from the earlier course prototype into a WSI-only package
 
 ```bash
 DATA=/net/dsp/yyan7_vlm3d/vlm3d-challenge2026/camelyon16_subset_ppaul11
+# Copy the recorded file list to reproduce this exact 20-slide selection.
+mkdir -p "$DATA"
+cp examples/camelyon16_subset_manifest.json "$DATA/manifest.json"
 python3 download_camelyon16_subset.py --dest "$DATA" --plan --max-gb 30
 python3 download_camelyon16_subset.py --dest "$DATA" --download --max-gb 30
 
@@ -92,7 +96,7 @@ python3 download_camelyon16_subset.py --dest "$DATA" --download --max-gb 30
 python3 download_camelyon16_subset.py --dest "$DATA" --verify --max-gb 30
 ```
 
-The `manifest.json` records every selected file, size, and expected MD5. `--status` is a quick size check; `--verify` reads all completed files and checks hashes. The download location is outside this Git repository. The mirror's [README](https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/README.md) says masks use value **2** for tumor and **1** for normal tissue; its [license file](https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/license.txt) states CC0.
+The `manifest.json` records every selected file, size, and expected MD5. If no manifest is copied, `--plan` queries the current public bucket and selects the smallest eligible slides again. `--status` is a quick size check; `--verify` reads all completed files and checks hashes. The download location is outside this Git repository. The mirror's [README](https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/README.md) says masks use value **2** for tumor and **1** for normal tissue; its [license file](https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/license.txt) states CC0.
 
 For the next ranking experiment, [CONCH-Z](https://huggingface.co/MahmoodLab/CONCH-Z) can compare histology patches with text prompts; access to its weights is gated. `prompts_camelyon16.json` contains paired tumor/normal templates and a proposed score. We will compare top-K selected patches with the tumor masks before sending those patches to GPT. The current `wsi_demo.py` is the earlier CMU-1 pipeline and is **not yet** an evaluator for CAMELYON16 masks.
 
