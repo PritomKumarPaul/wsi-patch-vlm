@@ -1,0 +1,618 @@
+{
+  "purpose": "Training-free INT8 weight fidelity, not accelerated deployment",
+  "model": "MahmoodLab/CONCH-Z",
+  "device": "cuda:1",
+  "model_path": "/net/dsp/yyan7_vlm3d/vlm3d-challenge2026/conch_z_ppaul11",
+  "prompts_path": "/home/ppaul11/computer vision/wsi-patch-vlm/prompts_camelyon16.json",
+  "method": "vision nn.Linear symmetric per-output-channel INT8 weights; dequantize to input dtype before dense F.linear; text embeddings cached from FP32 model",
+  "baseline_source": "archived report score margins",
+  "vision_linear_modules_converted": 99,
+  "vision_fp32_state_bytes": 1229204480,
+  "vision_int8_stored_state_bytes": 315874304,
+  "vision_storage_reduction_fraction": 0.743025420798987,
+  "baseline_scoring_seconds": null,
+  "int8_reference_scoring_seconds": 279.162,
+  "top_k": 4,
+  "slides": [
+    {
+      "slide": "normal_004",
+      "candidates": 128,
+      "archived_top4_ids": [
+        27,
+        3,
+        81,
+        51
+      ],
+      "baseline_top4_ids": [
+        27,
+        3,
+        81,
+        51
+      ],
+      "int8_top4_ids": [
+        27,
+        3,
+        81,
+        51
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.0004996838979423046,
+      "margin_max_absolute_error": 0.0013695210218429565,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_016",
+      "candidates": 47,
+      "archived_top4_ids": [
+        8,
+        42,
+        20,
+        2
+      ],
+      "baseline_top4_ids": [
+        8,
+        42,
+        20,
+        2
+      ],
+      "int8_top4_ids": [
+        8,
+        42,
+        20,
+        2
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.00041699979919940233,
+      "margin_max_absolute_error": 0.0012229830026626587,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_019",
+      "candidates": 58,
+      "archived_top4_ids": [
+        56,
+        0,
+        1,
+        31
+      ],
+      "baseline_top4_ids": [
+        56,
+        0,
+        1,
+        31
+      ],
+      "int8_top4_ids": [
+        56,
+        0,
+        1,
+        31
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.0003873174136970192,
+      "margin_max_absolute_error": 0.0014355629682540894,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_021",
+      "candidates": 84,
+      "archived_top4_ids": [
+        8,
+        22,
+        59,
+        0
+      ],
+      "baseline_top4_ids": [
+        8,
+        22,
+        59,
+        0
+      ],
+      "int8_top4_ids": [
+        8,
+        22,
+        59,
+        0
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.0003816471144091338,
+      "margin_max_absolute_error": 0.0015263855457305908,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_042",
+      "candidates": 25,
+      "archived_top4_ids": [
+        22,
+        6,
+        4,
+        15
+      ],
+      "baseline_top4_ids": [
+        22,
+        6,
+        4,
+        15
+      ],
+      "int8_top4_ids": [
+        22,
+        6,
+        15,
+        4
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.0004937267513014376,
+      "margin_max_absolute_error": 0.0009738504886627197,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_103",
+      "candidates": 128,
+      "archived_top4_ids": [
+        27,
+        14,
+        0,
+        5
+      ],
+      "baseline_top4_ids": [
+        27,
+        14,
+        0,
+        5
+      ],
+      "int8_top4_ids": [
+        27,
+        14,
+        0,
+        5
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.0004344708868302405,
+      "margin_max_absolute_error": 0.0016672760248184204,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_108",
+      "candidates": 128,
+      "archived_top4_ids": [
+        95,
+        64,
+        117,
+        71
+      ],
+      "baseline_top4_ids": [
+        95,
+        64,
+        117,
+        71
+      ],
+      "int8_top4_ids": [
+        95,
+        64,
+        117,
+        71
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.0003232300514355302,
+      "margin_max_absolute_error": 0.0013609975576400757,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_116",
+      "candidates": 128,
+      "archived_top4_ids": [
+        7,
+        9,
+        35,
+        39
+      ],
+      "baseline_top4_ids": [
+        7,
+        9,
+        35,
+        39
+      ],
+      "int8_top4_ids": [
+        7,
+        9,
+        35,
+        39
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.00037939060712233186,
+      "margin_max_absolute_error": 0.0013480037450790405,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_141",
+      "candidates": 128,
+      "archived_top4_ids": [
+        102,
+        68,
+        90,
+        7
+      ],
+      "baseline_top4_ids": [
+        102,
+        68,
+        90,
+        7
+      ],
+      "int8_top4_ids": [
+        102,
+        68,
+        90,
+        7
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.00041139102540910244,
+      "margin_max_absolute_error": 0.0014962106943130493,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "normal_150",
+      "candidates": 128,
+      "archived_top4_ids": [
+        1,
+        67,
+        55,
+        94
+      ],
+      "baseline_top4_ids": [
+        1,
+        67,
+        55,
+        94
+      ],
+      "int8_top4_ids": [
+        1,
+        67,
+        55,
+        94
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.0003370555059518665,
+      "margin_max_absolute_error": 0.001158297061920166,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_075",
+      "candidates": 128,
+      "archived_top4_ids": [
+        67,
+        22,
+        91,
+        66
+      ],
+      "baseline_top4_ids": [
+        67,
+        22,
+        91,
+        66
+      ],
+      "int8_top4_ids": [
+        67,
+        22,
+        91,
+        66
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 4,
+      "int8_top4_mask_hits": 4,
+      "margin_mean_absolute_error": 0.0003858939162455499,
+      "margin_max_absolute_error": 0.001675732433795929,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_081",
+      "candidates": 128,
+      "archived_top4_ids": [
+        43,
+        120,
+        3,
+        7
+      ],
+      "baseline_top4_ids": [
+        43,
+        120,
+        3,
+        7
+      ],
+      "int8_top4_ids": [
+        43,
+        120,
+        3,
+        7
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 1,
+      "int8_top4_mask_hits": 1,
+      "margin_mean_absolute_error": 0.00034462398616597056,
+      "margin_max_absolute_error": 0.0013781338930130005,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_082",
+      "candidates": 128,
+      "archived_top4_ids": [
+        67,
+        26,
+        91,
+        66
+      ],
+      "baseline_top4_ids": [
+        67,
+        26,
+        91,
+        66
+      ],
+      "int8_top4_ids": [
+        67,
+        26,
+        91,
+        66
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 4,
+      "int8_top4_mask_hits": 4,
+      "margin_mean_absolute_error": 0.00044755724957212806,
+      "margin_max_absolute_error": 0.0014810711145401,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_084",
+      "candidates": 128,
+      "archived_top4_ids": [
+        96,
+        49,
+        20,
+        108
+      ],
+      "baseline_top4_ids": [
+        96,
+        49,
+        20,
+        108
+      ],
+      "int8_top4_ids": [
+        96,
+        49,
+        20,
+        108
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 3,
+      "int8_top4_mask_hits": 3,
+      "margin_mean_absolute_error": 0.0004021684289909899,
+      "margin_max_absolute_error": 0.0015852898359298706,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_087",
+      "candidates": 128,
+      "archived_top4_ids": [
+        113,
+        44,
+        9,
+        21
+      ],
+      "baseline_top4_ids": [
+        113,
+        44,
+        9,
+        21
+      ],
+      "int8_top4_ids": [
+        113,
+        44,
+        9,
+        21
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 1,
+      "int8_top4_mask_hits": 1,
+      "margin_mean_absolute_error": 0.0003638914495240897,
+      "margin_max_absolute_error": 0.0013127624988555908,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_091",
+      "candidates": 128,
+      "archived_top4_ids": [
+        40,
+        106,
+        127,
+        27
+      ],
+      "baseline_top4_ids": [
+        40,
+        106,
+        127,
+        27
+      ],
+      "int8_top4_ids": [
+        40,
+        106,
+        127,
+        27
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 4,
+      "int8_top4_mask_hits": 4,
+      "margin_mean_absolute_error": 0.0003897005517501384,
+      "margin_max_absolute_error": 0.0016181617975234985,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_093",
+      "candidates": 128,
+      "archived_top4_ids": [
+        42,
+        77,
+        7,
+        22
+      ],
+      "baseline_top4_ids": [
+        42,
+        77,
+        7,
+        22
+      ],
+      "int8_top4_ids": [
+        42,
+        77,
+        7,
+        22
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 1,
+      "int8_top4_mask_hits": 1,
+      "margin_mean_absolute_error": 0.00034094907459802926,
+      "margin_max_absolute_error": 0.001467883586883545,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_096",
+      "candidates": 128,
+      "archived_top4_ids": [
+        56,
+        84,
+        71,
+        123
+      ],
+      "baseline_top4_ids": [
+        56,
+        84,
+        71,
+        123
+      ],
+      "int8_top4_ids": [
+        56,
+        84,
+        71,
+        41
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 3,
+      "baseline_top4_mask_hits": 3,
+      "int8_top4_mask_hits": 3,
+      "margin_mean_absolute_error": 0.0003740835818462074,
+      "margin_max_absolute_error": 0.001264825463294983,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_107",
+      "candidates": 128,
+      "archived_top4_ids": [
+        0,
+        34,
+        41,
+        95
+      ],
+      "baseline_top4_ids": [
+        0,
+        34,
+        41,
+        95
+      ],
+      "int8_top4_ids": [
+        0,
+        34,
+        41,
+        95
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 2,
+      "int8_top4_mask_hits": 2,
+      "margin_mean_absolute_error": 0.0004160886746831238,
+      "margin_max_absolute_error": 0.0016493052244186401,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    },
+    {
+      "slide": "tumor_105",
+      "candidates": 128,
+      "archived_top4_ids": [
+        95,
+        121,
+        17,
+        0
+      ],
+      "baseline_top4_ids": [
+        95,
+        121,
+        17,
+        0
+      ],
+      "int8_top4_ids": [
+        95,
+        121,
+        17,
+        0
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 4,
+      "int8_top4_mask_hits": 4,
+      "margin_mean_absolute_error": 0.0003439198189880699,
+      "margin_max_absolute_error": 0.0014223530888557434,
+      "embedding_cosine_mean": null,
+      "embedding_cosine_min": null
+    }
+  ]
+}

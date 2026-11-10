@@ -1,0 +1,137 @@
+{
+  "purpose": "Training-free INT8 weight fidelity, not accelerated deployment",
+  "model": "MahmoodLab/CONCH-Z",
+  "device": "cuda:1",
+  "model_path": "/net/dsp/yyan7_vlm3d/vlm3d-challenge2026/conch_z_ppaul11",
+  "prompts_path": "/home/ppaul11/computer vision/wsi-patch-vlm/prompts_camelyon16.json",
+  "method": "vision nn.Linear symmetric per-output-channel INT8 weights; dequantize to input dtype before dense F.linear; text embeddings cached from FP32 model",
+  "vision_linear_modules_converted": 99,
+  "vision_fp32_state_bytes": 1229204480,
+  "vision_int8_stored_state_bytes": 315874304,
+  "vision_storage_reduction_fraction": 0.743025420798987,
+  "baseline_scoring_seconds": 65.128,
+  "int8_reference_scoring_seconds": 64.168,
+  "top_k": 4,
+  "slides": [
+    {
+      "slide": "normal_108",
+      "candidates": 128,
+      "archived_top4_ids": [
+        95,
+        64,
+        117,
+        71
+      ],
+      "baseline_top4_ids": [
+        95,
+        64,
+        117,
+        71
+      ],
+      "int8_top4_ids": [
+        95,
+        64,
+        117,
+        71
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.00032323505729436874,
+      "margin_max_absolute_error": 0.0013610124588012695,
+      "embedding_cosine_mean": 0.9999783039093018,
+      "embedding_cosine_min": 0.9999510645866394
+    },
+    {
+      "slide": "tumor_091",
+      "candidates": 128,
+      "archived_top4_ids": [
+        40,
+        106,
+        127,
+        27
+      ],
+      "baseline_top4_ids": [
+        40,
+        106,
+        127,
+        27
+      ],
+      "int8_top4_ids": [
+        40,
+        106,
+        127,
+        27
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 4,
+      "int8_top4_mask_hits": 4,
+      "margin_mean_absolute_error": 0.00038968189619481564,
+      "margin_max_absolute_error": 0.001617729663848877,
+      "embedding_cosine_mean": 0.9999762773513794,
+      "embedding_cosine_min": 0.999946653842926
+    },
+    {
+      "slide": "normal_150",
+      "candidates": 128,
+      "archived_top4_ids": [
+        1,
+        67,
+        55,
+        94
+      ],
+      "baseline_top4_ids": [
+        1,
+        67,
+        55,
+        94
+      ],
+      "int8_top4_ids": [
+        1,
+        67,
+        55,
+        94
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 0,
+      "int8_top4_mask_hits": 0,
+      "margin_mean_absolute_error": 0.0003370677586644888,
+      "margin_max_absolute_error": 0.0011581182479858398,
+      "embedding_cosine_mean": 0.9999805688858032,
+      "embedding_cosine_min": 0.9999566078186035
+    },
+    {
+      "slide": "tumor_084",
+      "candidates": 128,
+      "archived_top4_ids": [
+        96,
+        49,
+        20,
+        108
+      ],
+      "baseline_top4_ids": [
+        96,
+        49,
+        20,
+        108
+      ],
+      "int8_top4_ids": [
+        96,
+        49,
+        20,
+        108
+      ],
+      "baseline_matches_archived": true,
+      "top4_set_overlap": 4,
+      "baseline_top4_mask_hits": 3,
+      "int8_top4_mask_hits": 3,
+      "margin_mean_absolute_error": 0.0004021571949124336,
+      "margin_max_absolute_error": 0.0015850067138671875,
+      "embedding_cosine_mean": 0.9999774694442749,
+      "embedding_cosine_min": 0.9999480843544006
+    }
+  ]
+}

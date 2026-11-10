@@ -1,0 +1,351 @@
+{
+  "purpose": "Exploratory yes/no Qwen check on CONCH-Z top-4 CAMELYON16 patches",
+  "question": "These are four H&E-stained lymph-node tissue patches. Is metastatic carcinoma visible in at least one of the four patches? Reply with YES or NO on the first line. On the second line give one short visual reason. If you cannot decide, reply UNCERTAIN instead of guessing.",
+  "qwen_model": "Qwen3-VL-2B-Instruct",
+  "qwen_model_path": "/home/ppaul11/.cache/huggingface/hub/models--Qwen--Qwen3-VL-2B-Instruct/snapshots/89644892e4d85e24eaac8bacfd4f463576704203",
+  "qwen_model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "model_load_seconds": 279.447,
+  "settings": {
+    "top_k": 4,
+    "source_patch_size_level0": 1024,
+    "qwen_input_side": 512,
+    "decoding": "greedy, max_new_tokens=96",
+    "ground_truth_rule": "YES if any of four patches has level-0 mask label 2",
+    "mask_not_shown_to_qwen": true
+  },
+  "slides": [
+    {
+      "slide": "normal_108",
+      "known_slide_class": "normal",
+      "patch_set_ground_truth": "NO",
+      "top4_mask_positive_count": 0,
+      "selected_patches": [
+        {
+          "candidate_id": 95,
+          "x": 18432,
+          "y": 20480,
+          "score_margin": -0.08795,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        },
+        {
+          "candidate_id": 64,
+          "x": 19456,
+          "y": 21504,
+          "score_margin": -0.089162,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        },
+        {
+          "candidate_id": 117,
+          "x": 25600,
+          "y": 21504,
+          "score_margin": -0.101849,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        },
+        {
+          "candidate_id": 71,
+          "x": 29696,
+          "y": 10240,
+          "score_margin": -0.104672,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        }
+      ],
+      "source_report": "/home/ppaul11/computer vision/wsi-patch-vlm/examples/conchz_pilot/pair1_report.json",
+      "source_report_sha256": "1ae536511683029a425a2f989011f024adca54616fd16518b617712ea06054b4",
+      "qwen_input_files": [
+        "normal_108/patch_1.png",
+        "normal_108/patch_2.png",
+        "normal_108/patch_3.png",
+        "normal_108/patch_4.png"
+      ],
+      "qwen_input_montage": "normal_108/qwen_input_montage.jpg",
+      "qwen": {
+        "raw_answer": "YES\nMetastatic carcinoma is visible in Patch 4, where there are numerous small, darkly stained cells with prominent nucleoli, which are characteristic of metastatic carcinoma.",
+        "parsed_answer": "YES",
+        "input_tokens": 1115,
+        "generated_tokens": 37,
+        "image_grid_thw": [
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ]
+        ],
+        "generation_seconds": 5.401
+      },
+      "matches_patch_set_ground_truth": false
+    },
+    {
+      "slide": "tumor_091",
+      "known_slide_class": "tumor",
+      "patch_set_ground_truth": "YES",
+      "top4_mask_positive_count": 4,
+      "selected_patches": [
+        {
+          "candidate_id": 40,
+          "x": 33792,
+          "y": 32768,
+          "score_margin": 0.133692,
+          "tumor_pixels": 1048576,
+          "tumor_fraction": 1.0,
+          "tumor_hit": true
+        },
+        {
+          "candidate_id": 106,
+          "x": 35840,
+          "y": 29696,
+          "score_margin": 0.0812,
+          "tumor_pixels": 710004,
+          "tumor_fraction": 0.677113,
+          "tumor_hit": true
+        },
+        {
+          "candidate_id": 127,
+          "x": 47104,
+          "y": 20480,
+          "score_margin": 0.06737,
+          "tumor_pixels": 1015303,
+          "tumor_fraction": 0.968268,
+          "tumor_hit": true
+        },
+        {
+          "candidate_id": 27,
+          "x": 47104,
+          "y": 30720,
+          "score_margin": 0.051749,
+          "tumor_pixels": 1045308,
+          "tumor_fraction": 0.996883,
+          "tumor_hit": true
+        }
+      ],
+      "source_report": "/home/ppaul11/computer vision/wsi-patch-vlm/examples/conchz_pilot/pair1_report.json",
+      "source_report_sha256": "1ae536511683029a425a2f989011f024adca54616fd16518b617712ea06054b4",
+      "qwen_input_files": [
+        "tumor_091/patch_1.png",
+        "tumor_091/patch_2.png",
+        "tumor_091/patch_3.png",
+        "tumor_091/patch_4.png"
+      ],
+      "qwen_input_montage": "tumor_091/qwen_input_montage.jpg",
+      "qwen": {
+        "raw_answer": "YES\nMetastatic carcinoma is visible in Patch 2, where the cells show a high degree of pleomorphism and nuclear atypia, which are characteristic features of malignancy.",
+        "parsed_answer": "YES",
+        "input_tokens": 1115,
+        "generated_tokens": 39,
+        "image_grid_thw": [
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ]
+        ],
+        "generation_seconds": 1.236
+      },
+      "matches_patch_set_ground_truth": true
+    },
+    {
+      "slide": "normal_150",
+      "known_slide_class": "normal",
+      "patch_set_ground_truth": "NO",
+      "top4_mask_positive_count": 0,
+      "selected_patches": [
+        {
+          "candidate_id": 1,
+          "x": 32768,
+          "y": 51200,
+          "score_margin": -0.000483,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        },
+        {
+          "candidate_id": 67,
+          "x": 30720,
+          "y": 22528,
+          "score_margin": -0.052378,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        },
+        {
+          "candidate_id": 55,
+          "x": 39936,
+          "y": 43008,
+          "score_margin": -0.059484,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        },
+        {
+          "candidate_id": 94,
+          "x": 37888,
+          "y": 34816,
+          "score_margin": -0.075322,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        }
+      ],
+      "source_report": "/home/ppaul11/computer vision/wsi-patch-vlm/examples/conchz_pilot/pair2_report.json",
+      "source_report_sha256": "984746af63ce61f335fe8868d8c33233386ed5d5c12033cf97ae6651d548fd77",
+      "qwen_input_files": [
+        "normal_150/patch_1.png",
+        "normal_150/patch_2.png",
+        "normal_150/patch_3.png",
+        "normal_150/patch_4.png"
+      ],
+      "qwen_input_montage": "normal_150/qwen_input_montage.jpg",
+      "qwen": {
+        "raw_answer": "YES\nThere are clusters of dark-staining cells with prominent nuclei in Patch 4, which are consistent with tumor cells.",
+        "parsed_answer": "YES",
+        "input_tokens": 1115,
+        "generated_tokens": 26,
+        "image_grid_thw": [
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ]
+        ],
+        "generation_seconds": 0.917
+      },
+      "matches_patch_set_ground_truth": false
+    },
+    {
+      "slide": "tumor_084",
+      "known_slide_class": "tumor",
+      "patch_set_ground_truth": "YES",
+      "top4_mask_positive_count": 3,
+      "selected_patches": [
+        {
+          "candidate_id": 96,
+          "x": 18432,
+          "y": 53248,
+          "score_margin": 0.100588,
+          "tumor_pixels": 974104,
+          "tumor_fraction": 0.928978,
+          "tumor_hit": true
+        },
+        {
+          "candidate_id": 49,
+          "x": 20480,
+          "y": 50176,
+          "score_margin": 0.088975,
+          "tumor_pixels": 372639,
+          "tumor_fraction": 0.355376,
+          "tumor_hit": true
+        },
+        {
+          "candidate_id": 20,
+          "x": 20480,
+          "y": 56320,
+          "score_margin": 0.076502,
+          "tumor_pixels": 78399,
+          "tumor_fraction": 0.074767,
+          "tumor_hit": true
+        },
+        {
+          "candidate_id": 108,
+          "x": 35840,
+          "y": 9216,
+          "score_margin": -0.003564,
+          "tumor_pixels": 0,
+          "tumor_fraction": 0.0,
+          "tumor_hit": false
+        }
+      ],
+      "source_report": "/home/ppaul11/computer vision/wsi-patch-vlm/examples/conchz_pilot/pair2_report.json",
+      "source_report_sha256": "984746af63ce61f335fe8868d8c33233386ed5d5c12033cf97ae6651d548fd77",
+      "qwen_input_files": [
+        "tumor_084/patch_1.png",
+        "tumor_084/patch_2.png",
+        "tumor_084/patch_3.png",
+        "tumor_084/patch_4.png"
+      ],
+      "qwen_input_montage": "tumor_084/qwen_input_montage.jpg",
+      "qwen": {
+        "raw_answer": "YES\nMetastatic carcinoma is visible in Patch 1, where the presence of irregularly shaped, densely packed cells with prominent nucleoli and a high nuclear-to-cytoplasmic ratio suggests the presence of malignant cells.",
+        "parsed_answer": "YES",
+        "input_tokens": 1115,
+        "generated_tokens": 47,
+        "image_grid_thw": [
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ],
+          [
+            1,
+            32,
+            32
+          ]
+        ],
+        "generation_seconds": 1.533
+      },
+      "matches_patch_set_ground_truth": true
+    }
+  ],
+  "total_seconds": 291.945
+}

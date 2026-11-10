@@ -76,7 +76,7 @@ requirements.txt        Python dependencies except PyTorch
 
 The code was extracted from the earlier course prototype into a WSI-only package. `examples/reference_report.json` describes the **recorded** run; rerunning can change timings and Qwen wording. No slide, model weights, generated patch set, older photo/video experiments, or third-party vendored code is included.
 
-## CAMELYON16 annotated subset (next experiment)
+## CAMELYON16 annotated subset
 
 `download_camelyon16_subset.py` uses the [public CAMELYON AWS mirror](https://registry.opendata.aws/camelyon/). It chooses the **10 smallest normal and 10 smallest fully annotated tumor training slides** that have matching mask TIFFs; tumor slides must also have an XML annotation. The source README's list of incompletely annotated tumor slides is excluded. This is a small *pipeline-development* subset selected for download size, not a representative accuracy test set. The current plan is about **20.433 GB**, and the command below imposes a **30 GB cap**. It downloads files one at a time, checks source MD5 values, resumes `.part` files with HTTP byte ranges, and retains partial data when stopped.
 
@@ -127,6 +127,12 @@ The shortlist can miss a small tumor, so the report distinguishes candidate reca
 
 For an executed, visual walkthrough of the full local stage, open [`camelyon_conchz_walkthrough.ipynb`](camelyon_conchz_walkthrough.ipynb) with the `wsi_vlm_clean` kernel. It shows real normal/tumor slide overviews, level-0 zooms and masks, HSV tissue filtering, the virtual grid and spatial shortlist, every prompt, CONCH-Z scoring, native-mask hit counts, selected patch galleries, and an overview map that separates ranking misses from areas outside the shortlist. It does not call Qwen or GPT. The notebook defaults to the shared dataset/model paths above; set `CAMELYON16_DATA` and `CONCHZ_MODEL_DIR` to use other locations. Run Jupyter from this repository directory so it can import `camelyon_conchz_pilot.py` and find the prompt JSON.
 
+### Top-4 Qwen and INT8 follow-up
+
+The original bounded download completed all **20 planned slides** (10 normal, 10 tumor; 20.433 GB). With the same fixed CONCH-Z ranking procedure, top 4 included a tumor-mask-overlapping patch on all 10 tumor slides in this exploratory subset; top 8 did likewise. Top 4 covered only a median **5.5%** of tumor-mask area in a low-resolution overview, so a slide hit does not imply full lesion coverage. Reducing the local candidate budget to 64 or 32 would have missed two or five tumor slides, respectively. Local Qwen3-VL-2B-Instruct answered the top-4 yes/no question correctly on 8/10 tumor sets and 5/10 normal sets. A training-free INT8 weight-storage reference for CONCH-Z's vision Linear layers kept the same top-four set on 19/20 slides and the same tumor-mask hit counts on 20/20; it is not an optimized deployment benchmark.
+
+The reproducible scripts are `qwen_top4_camelyon.py`, `summarize_camelyon_topk.py`, `sweep_camelyon_budget.py`, `conchz_int8_fidelity.py`, and `plot_top4_summary.py`. Exact reports, selected input montages, commands, and limitations are in [`examples/top4_qwen_int8/`](examples/top4_qwen_int8/README.md). All model inference used existing local files; no GPT request or Nano deployment was made.
+
 ### Getting CONCH-Z access
 
 1. Sign in to a personal [Hugging Face account](https://huggingface.co/login).
@@ -136,4 +142,4 @@ For an executed, visual walkthrough of the full local stage, open [`camelyon_con
 
 ### Source and model terms
 
-The [Kaiko model card](https://huggingface.co/1aurent/vit_small_patch16_224.kaiko_ai_towards_large_pathology_fms) marks its weights `kaiko-non-commercial`; the [Qwen model card](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) marks its weights Apache 2.0. The downloaded slide and models remain with their original providers. This repository does not redistribute them. The original CMU-1 experiment had no clinical ground truth; the CAMELYON16 notebook displays provided lesion masks but does not evaluate a model.
+The [Kaiko model card](https://huggingface.co/1aurent/vit_small_patch16_224.kaiko_ai_towards_large_pathology_fms) marks its weights `kaiko-non-commercial`; the [Qwen model card](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) marks its weights Apache 2.0. The downloaded slide and models remain with their original providers. This repository does not redistribute them. The original CMU-1 experiment had no clinical ground truth; the later CAMELYON16 ranking checks use provided masks for exploratory evaluation.

@@ -1,0 +1,624 @@
+{
+  "source_model": "MahmoodLab/CONCH-Z",
+  "settings": {
+    "patch_size_level0": 1024,
+    "thumbnail_max_size": 2048,
+    "min_tissue_fraction": 0.5,
+    "shortlist_method": "fixed farthest-point spread, seed=max thumbnail tissue fraction",
+    "candidates_per_slide": 128,
+    "top_k": 8,
+    "mask_positive_label": 2,
+    "random_seed": 42,
+    "score": "cosine(tumor class average) - cosine(normal class average)"
+  },
+  "summary": {
+    "positive_slides": 10,
+    "normal_slides": 10,
+    "positive_slides_with_any_candidate_hit": 10,
+    "positive_slides_with_top4_hit": 10,
+    "positive_slides_with_top8_hit": 10,
+    "top4_mask_positive_patches_on_positive_slides": 27,
+    "top8_mask_positive_patches_on_positive_slides": 45,
+    "candidate_positive_patches_on_positive_slides": 116,
+    "total_shortlisted_patches_on_positive_slides": 1280,
+    "expected_random_top4_hits_on_positive_slides": 3.625,
+    "expected_random_top8_hits_on_positive_slides": 7.25,
+    "interpretation": "Mask overlap is retrieval evidence, not diagnostic accuracy or whole-slide tumor-pixel recall."
+  },
+  "slides": [
+    {
+      "slide": "normal_004",
+      "known_class": "normal",
+      "candidates": 128,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        27,
+        3,
+        81,
+        51
+      ],
+      "top8_ids": [
+        27,
+        3,
+        81,
+        51,
+        4,
+        20,
+        115,
+        61
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_016",
+      "known_class": "normal",
+      "candidates": 47,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        8,
+        42,
+        20,
+        2
+      ],
+      "top8_ids": [
+        8,
+        42,
+        20,
+        2,
+        17,
+        3,
+        4,
+        12
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_019",
+      "known_class": "normal",
+      "candidates": 58,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        56,
+        0,
+        1,
+        31
+      ],
+      "top8_ids": [
+        56,
+        0,
+        1,
+        31,
+        30,
+        9,
+        52,
+        13
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_021",
+      "known_class": "normal",
+      "candidates": 84,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        8,
+        22,
+        59,
+        0
+      ],
+      "top8_ids": [
+        8,
+        22,
+        59,
+        0,
+        20,
+        61,
+        5,
+        63
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_042",
+      "known_class": "normal",
+      "candidates": 25,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        22,
+        6,
+        4,
+        15
+      ],
+      "top8_ids": [
+        22,
+        6,
+        4,
+        15,
+        12,
+        14,
+        16,
+        0
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_103",
+      "known_class": "normal",
+      "candidates": 128,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        27,
+        14,
+        0,
+        5
+      ],
+      "top8_ids": [
+        27,
+        14,
+        0,
+        5,
+        53,
+        66,
+        123,
+        58
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_108",
+      "known_class": "normal",
+      "candidates": 128,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        95,
+        64,
+        117,
+        71
+      ],
+      "top8_ids": [
+        95,
+        64,
+        117,
+        71,
+        80,
+        19,
+        48,
+        116
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_116",
+      "known_class": "normal",
+      "candidates": 128,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        7,
+        9,
+        35,
+        39
+      ],
+      "top8_ids": [
+        7,
+        9,
+        35,
+        39,
+        18,
+        75,
+        54,
+        47
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_141",
+      "known_class": "normal",
+      "candidates": 128,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        102,
+        68,
+        90,
+        7
+      ],
+      "top8_ids": [
+        102,
+        68,
+        90,
+        7,
+        82,
+        83,
+        4,
+        71
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "normal_150",
+      "known_class": "normal",
+      "candidates": 128,
+      "positive_candidates": 0,
+      "top4_hits": 0,
+      "top8_hits": 0,
+      "top4_ids": [
+        1,
+        67,
+        55,
+        94
+      ],
+      "top8_ids": [
+        1,
+        67,
+        55,
+        94,
+        71,
+        47,
+        32,
+        63
+      ],
+      "has_candidate_hit": false,
+      "top4_any_hit": false,
+      "top8_any_hit": false
+    },
+    {
+      "slide": "tumor_075",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 14,
+      "top4_hits": 4,
+      "top8_hits": 8,
+      "top4_ids": [
+        67,
+        22,
+        91,
+        66
+      ],
+      "top8_ids": [
+        67,
+        22,
+        91,
+        66,
+        50,
+        4,
+        64,
+        76
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 6,
+      "overview_tumor_pixels": 11834,
+      "candidate_mask_area_fraction_approx": 0.10528984282575629,
+      "top4_mask_area_fraction_approx": 0.0664187933074193,
+      "top8_mask_area_fraction_approx": 0.0973466283589657
+    },
+    {
+      "slide": "tumor_081",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 1,
+      "top4_hits": 1,
+      "top8_hits": 1,
+      "top4_ids": [
+        43,
+        120,
+        3,
+        7
+      ],
+      "top8_ids": [
+        43,
+        120,
+        3,
+        7,
+        93,
+        17,
+        117,
+        69
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 6,
+      "overview_tumor_pixels": 123,
+      "candidate_mask_area_fraction_approx": 0.44715447154471544,
+      "top4_mask_area_fraction_approx": 0.44715447154471544,
+      "top8_mask_area_fraction_approx": 0.44715447154471544
+    },
+    {
+      "slide": "tumor_082",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 52,
+      "top4_hits": 4,
+      "top8_hits": 8,
+      "top4_ids": [
+        67,
+        26,
+        91,
+        66
+      ],
+      "top8_ids": [
+        67,
+        26,
+        91,
+        66,
+        109,
+        4,
+        56,
+        110
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 7,
+      "overview_tumor_pixels": 14767,
+      "candidate_mask_area_fraction_approx": 0.16658766167806596,
+      "top4_mask_area_fraction_approx": 0.015439832057967088,
+      "top8_mask_area_fraction_approx": 0.030676508430960925
+    },
+    {
+      "slide": "tumor_084",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 8,
+      "top4_hits": 3,
+      "top8_hits": 5,
+      "top4_ids": [
+        96,
+        49,
+        20,
+        108
+      ],
+      "top8_ids": [
+        96,
+        49,
+        20,
+        108,
+        84,
+        65,
+        3,
+        2
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 6,
+      "overview_tumor_pixels": 7981,
+      "candidate_mask_area_fraction_approx": 0.06051873198847262,
+      "top4_mask_area_fraction_approx": 0.042726475379025186,
+      "top8_mask_area_fraction_approx": 0.05801278035333918
+    },
+    {
+      "slide": "tumor_087",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 1,
+      "top4_hits": 1,
+      "top8_hits": 1,
+      "top4_ids": [
+        113,
+        44,
+        9,
+        21
+      ],
+      "top8_ids": [
+        113,
+        44,
+        9,
+        21,
+        60,
+        73,
+        78,
+        19
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 6,
+      "overview_tumor_pixels": 843,
+      "candidate_mask_area_fraction_approx": 0.04033214709371293,
+      "top4_mask_area_fraction_approx": 0.04033214709371293,
+      "top8_mask_area_fraction_approx": 0.04033214709371293
+    },
+    {
+      "slide": "tumor_091",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 12,
+      "top4_hits": 4,
+      "top8_hits": 8,
+      "top4_ids": [
+        40,
+        106,
+        127,
+        27
+      ],
+      "top8_ids": [
+        40,
+        106,
+        127,
+        27,
+        71,
+        36,
+        109,
+        100
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 5,
+      "overview_tumor_pixels": 46752,
+      "candidate_mask_area_fraction_approx": 0.1234599589322382,
+      "top4_mask_area_fraction_approx": 0.08036019849418206,
+      "top8_mask_area_fraction_approx": 0.12211242299794661
+    },
+    {
+      "slide": "tumor_093",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 2,
+      "top4_hits": 1,
+      "top8_hits": 1,
+      "top4_ids": [
+        42,
+        77,
+        7,
+        22
+      ],
+      "top8_ids": [
+        42,
+        77,
+        7,
+        22,
+        30,
+        37,
+        92,
+        58
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 6,
+      "overview_tumor_pixels": 922,
+      "candidate_mask_area_fraction_approx": 0.16594360086767895,
+      "top4_mask_area_fraction_approx": 0.12581344902386118,
+      "top8_mask_area_fraction_approx": 0.12581344902386118
+    },
+    {
+      "slide": "tumor_096",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 4,
+      "top4_hits": 3,
+      "top8_hits": 3,
+      "top4_ids": [
+        56,
+        84,
+        71,
+        123
+      ],
+      "top8_ids": [
+        56,
+        84,
+        71,
+        123,
+        41,
+        83,
+        47,
+        110
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 6,
+      "overview_tumor_pixels": 5666,
+      "candidate_mask_area_fraction_approx": 0.043063889869396396,
+      "top4_mask_area_fraction_approx": 0.04165195905400635,
+      "top8_mask_area_fraction_approx": 0.04165195905400635
+    },
+    {
+      "slide": "tumor_107",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 2,
+      "top4_hits": 2,
+      "top8_hits": 2,
+      "top4_ids": [
+        0,
+        34,
+        41,
+        95
+      ],
+      "top8_ids": [
+        0,
+        34,
+        41,
+        95,
+        4,
+        65,
+        58,
+        105
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 6,
+      "overview_tumor_pixels": 1098,
+      "candidate_mask_area_fraction_approx": 0.12112932604735883,
+      "top4_mask_area_fraction_approx": 0.12112932604735883,
+      "top8_mask_area_fraction_approx": 0.12112932604735883
+    },
+    {
+      "slide": "tumor_105",
+      "known_class": "tumor",
+      "candidates": 128,
+      "positive_candidates": 20,
+      "top4_hits": 4,
+      "top8_hits": 8,
+      "top4_ids": [
+        95,
+        121,
+        17,
+        0
+      ],
+      "top8_ids": [
+        95,
+        121,
+        17,
+        0,
+        105,
+        69,
+        36,
+        127
+      ],
+      "has_candidate_hit": true,
+      "top4_any_hit": true,
+      "top8_any_hit": true,
+      "overview_mask_level": 6,
+      "overview_tumor_pixels": 21335,
+      "candidate_mask_area_fraction_approx": 0.09435200374970705,
+      "top4_mask_area_fraction_approx": 0.035387860323412235,
+      "top8_mask_area_fraction_approx": 0.058214202015467544
+    }
+  ],
+  "source_reports": [
+    "outputs/camelyon_topk_19/report.json",
+    "outputs/camelyon_topk_tumor105/report.json"
+  ]
+}
