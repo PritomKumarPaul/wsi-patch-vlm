@@ -65,12 +65,36 @@ wsi_demo.py            Complete WSI experiment; --skip-qwen is the quick check
 wsi_core.py            Tissue mask, grid, Kaiko encoding, diversity selection
 qwen_local.py           Local Qwen model loader
 download_assets.py      Pinned slide and model downloads
+download_camelyon16_subset.py  Bounded annotated CAMELYON16 subset downloader
+prompts_camelyon16.json        Paired tumor/normal CONCH-Z prompt templates
 verify_reference.py     Compare new results with the recorded run
 examples/               Small recorded report and presentation pipeline figure
 requirements.txt        Python dependencies except PyTorch
 ```
 
 The code was extracted from the earlier course prototype into a WSI-only package. `examples/reference_report.json` describes the **recorded** run; rerunning can change timings and Qwen wording. No slide, model weights, generated patch set, older photo/video experiments, or third-party vendored code is included.
+
+## CAMELYON16 annotated subset (next experiment)
+
+`download_camelyon16_subset.py` uses the [public CAMELYON AWS mirror](https://registry.opendata.aws/camelyon/). It chooses the **10 smallest normal and 10 smallest fully annotated tumor training slides** that have matching mask TIFFs; tumor slides must also have an XML annotation. The source README's list of incompletely annotated tumor slides is excluded. This is a small *pipeline-development* subset selected for download size, not a representative accuracy test set. The current plan is about **20.433 GB**, and the command below imposes a **30 GB cap**. It downloads files one at a time, checks source MD5 values, resumes `.part` files with HTTP byte ranges, and retains partial data when stopped.
+
+```bash
+DATA=/net/dsp/yyan7_vlm3d/vlm3d-challenge2026/camelyon16_subset_ppaul11
+python3 download_camelyon16_subset.py --dest "$DATA" --plan --max-gb 30
+python3 download_camelyon16_subset.py --dest "$DATA" --download --max-gb 30
+
+# In another terminal:
+python3 download_camelyon16_subset.py --dest "$DATA" --status --max-gb 30
+python3 download_camelyon16_subset.py --dest "$DATA" --stop --max-gb 30
+
+# Repeating --download removes the stop marker and resumes partial files.
+python3 download_camelyon16_subset.py --dest "$DATA" --download --max-gb 30
+python3 download_camelyon16_subset.py --dest "$DATA" --verify --max-gb 30
+```
+
+The `manifest.json` records every selected file, size, and expected MD5. `--status` is a quick size check; `--verify` reads all completed files and checks hashes. The download location is outside this Git repository. The mirror's [README](https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/README.md) says masks use value **2** for tumor and **1** for normal tissue; its [license file](https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/license.txt) states CC0.
+
+For the next ranking experiment, [CONCH-Z](https://huggingface.co/MahmoodLab/CONCH-Z) can compare histology patches with text prompts; access to its weights is gated. `prompts_camelyon16.json` contains paired tumor/normal templates and a proposed score. We will compare top-K selected patches with the tumor masks before sending those patches to GPT. The current `wsi_demo.py` is the earlier CMU-1 pipeline and is **not yet** an evaluator for CAMELYON16 masks.
 
 ### Source and model terms
 
