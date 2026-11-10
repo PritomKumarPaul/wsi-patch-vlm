@@ -207,13 +207,17 @@ def run(args, client=None):
         raw = (response.output_text or '').strip()
         parsed = parse_answer(raw)
         usage = getattr(response, 'usage', None)
+        input_details = getattr(usage, 'input_tokens_details', None)
+        output_details = getattr(usage, 'output_tokens_details', None)
         record['gpt'] = {
             'raw_answer': raw,
             'parsed_answer': parsed,
             'response_id': getattr(response, 'id', None),
             'response_status': getattr(response, 'status', None),
             'usage': {'input_tokens': getattr(usage, 'input_tokens', None),
+                      'cached_input_tokens': getattr(input_details, 'cached_tokens', None),
                       'output_tokens': getattr(usage, 'output_tokens', None),
+                      'reasoning_output_tokens': getattr(output_details, 'reasoning_tokens', None),
                       'total_tokens': getattr(usage, 'total_tokens', None)},
             'request_seconds': round(time.perf_counter() - start, 3),
         }

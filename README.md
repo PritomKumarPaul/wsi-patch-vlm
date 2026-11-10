@@ -164,7 +164,7 @@ python gpt_top4_camelyon.py --slides normal_004 tumor_081 --dry-run
 # Python asks for the key with hidden input after preparing the images.
 python gpt_top4_camelyon.py --slides normal_004 tumor_081
 
-# Later, to compare all 20 recorded slide sets (20 API requests):
+# Later, to compare all 20 recorded slide sets (18 more requests after this pilot):
 python gpt_top4_camelyon.py --all
 ```
 
@@ -178,7 +178,17 @@ the two-slide pilot requests only the remaining slides. Use a different
 The script reads the key via a hidden terminal prompt, holds it in the Python
 process only, and does not put it in command arguments, environment variables,
 the report, or Git. Run the command yourself in an interactive terminal;
-there is no need to show the key in chat. No GPT result has been recorded yet.
+there is no need to show the key in chat. The first two GPT results are saved
+locally under ignored `outputs/`; they are not yet a full evaluation.
+
+For billing, the local `report.json` records response token usage, including
+cached-input and reasoning-output token counts when the API returns them. A
+local estimate uses the [published model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini),
+but the [OpenAI Platform Usage dashboard](https://platform.openai.com/settings/organization/usage)
+is where the API account's recorded costs appear. Select the correct
+organization, project, and date range there. The two-call pilot used 2,624
+input and 56 output tokens, an estimated $0.00222 at the listed standard
+rates. Credits or account-specific pricing can change what is charged.
 
 ### Getting CONCH-Z access
 
