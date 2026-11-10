@@ -70,6 +70,7 @@ prompts_camelyon16.json        Paired tumor/normal CONCH-Z prompt templates
 verify_reference.py     Compare new results with the recorded run
 examples/               Small recorded report and presentation pipeline figure
 examples/camelyon16_subset_manifest.json  Exact 20-slide public file list and MD5s
+camelyon16_sanity_check.ipynb  Executed slide, mask, and patch visualization
 requirements.txt        Python dependencies except PyTorch
 ```
 
@@ -98,8 +99,21 @@ python3 download_camelyon16_subset.py --dest "$DATA" --verify --max-gb 30
 
 The `manifest.json` records every selected file, size, and expected MD5. If no manifest is copied, `--plan` queries the current public bucket and selects the smallest eligible slides again. `--status` is a quick size check; `--verify` reads all completed files and checks hashes. The download location is outside this Git repository. The mirror's [README](https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/README.md) says masks use value **2** for tumor and **1** for normal tissue; its [license file](https://camelyon-dataset.s3.us-west-2.amazonaws.com/CAMELYON16/license.txt) states CC0.
 
+### Visual sanity check notebook
+
+Open `camelyon16_sanity_check.ipynb` in JupyterLab or VS Code and select a Python kernel with the packages in `requirements.txt`. If needed, register that environment with `python -m pip install ipykernel` and `python -m ipykernel install --user --name wsi_vlm_clean --display-name "Python (WSI VLM)"`. The notebook defaults to the shared `DATA` path above; set `CAMELYON16_DATA` before launching Jupyter to point elsewhere.
+
+The notebook already contains outputs from `normal_108` and `tumor_091`. On rerun it picks the first completed slide of each class, opens matching TIFF masks, displays the lowest pyramid level, and shows a native-resolution patch centered on a real XML tumor contour. It only reads a small overview and patch, never the full gigapixel image. The red overlay is the source mask label 2. For quantitative evaluation, use native level-0 mask pixels; thumbnail resizing can create intermediate values.
+
 For the next ranking experiment, [CONCH-Z](https://huggingface.co/MahmoodLab/CONCH-Z) can compare histology patches with text prompts; access to its weights is gated. `prompts_camelyon16.json` contains paired tumor/normal templates and a proposed score. We will compare top-K selected patches with the tumor masks before sending those patches to GPT. The current `wsi_demo.py` is the earlier CMU-1 pipeline and is **not yet** an evaluator for CAMELYON16 masks.
+
+### Getting CONCH-Z access
+
+1. Sign in to a personal [Hugging Face account](https://huggingface.co/login).
+2. Open [MahmoodLab/CONCH-Z](https://huggingface.co/MahmoodLab/CONCH-Z) **in your browser**. Read its CC-BY-NC-ND 4.0 research terms, fill any required fields, and click the access-request/agree button. Hugging Face requires the gated-model request to be made in the browser. If approval is manual, wait until the model page says you have access.
+3. On [Hugging Face token settings](https://huggingface.co/settings/tokens), create a personal **read** token. In the project environment, run `hf auth login` and paste the token when prompted, then run `hf auth whoami` to confirm the account. Do not put the token in the notebook or Git repository.
+4. After access is granted, download the model outside Git: `hf download MahmoodLab/CONCH-Z --local-dir /path/to/conch_z`. The [official quickstart](https://github.com/mahmoodlab/LIMIT#loading-the-model) uses `AutoModel.from_pretrained(..., trust_remote_code=True)`, `model.eval_transform` for 448 × 448 patches, and `model.encode_image`/`model.encode_text` for comparable embeddings. This model is for the workstation experiment; its 418M parameters make Nano deployment a separate engineering question.
 
 ### Source and model terms
 
-The [Kaiko model card](https://huggingface.co/1aurent/vit_small_patch16_224.kaiko_ai_towards_large_pathology_fms) marks its weights `kaiko-non-commercial`; the [Qwen model card](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) marks its weights Apache 2.0. The downloaded slide and models remain with their original providers. This repository does not redistribute them. No clinical ground truth was used.
+The [Kaiko model card](https://huggingface.co/1aurent/vit_small_patch16_224.kaiko_ai_towards_large_pathology_fms) marks its weights `kaiko-non-commercial`; the [Qwen model card](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) marks its weights Apache 2.0. The downloaded slide and models remain with their original providers. This repository does not redistribute them. The original CMU-1 experiment had no clinical ground truth; the CAMELYON16 notebook displays provided lesion masks but does not evaluate a model.
