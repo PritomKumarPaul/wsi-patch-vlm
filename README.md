@@ -111,7 +111,7 @@ For the next ranking experiment, [CONCH-Z](https://huggingface.co/MahmoodLab/CON
 
 1. Sign in to a personal [Hugging Face account](https://huggingface.co/login).
 2. Open [MahmoodLab/CONCH-Z](https://huggingface.co/MahmoodLab/CONCH-Z) **in your browser**. Read its CC-BY-NC-ND 4.0 research terms, fill any required fields, and click the access-request/agree button. Hugging Face requires the gated-model request to be made in the browser. If approval is manual, wait until the model page says you have access.
-3. On [Hugging Face token settings](https://huggingface.co/settings/tokens), create a personal **read** token. In the project environment, run `hf auth login` and paste the token when prompted, then run `hf auth whoami` to confirm the account. Do not put the token in the notebook or Git repository.
+3. Run `hf auth whoami` in the project environment. If it shows the same account that received access, no new login is needed. Otherwise, create a personal **read** token in [Hugging Face token settings](https://huggingface.co/settings/tokens), run `hf auth login`, and confirm with `hf auth whoami`. Do not put the token in the notebook or Git repository.
 4. After access is granted, download the model outside Git: `hf download MahmoodLab/CONCH-Z --local-dir /path/to/conch_z`. The [official quickstart](https://github.com/mahmoodlab/LIMIT#loading-the-model) uses `AutoModel.from_pretrained(..., trust_remote_code=True)`, `model.eval_transform` for 448 × 448 patches, and `model.encode_image`/`model.encode_text` for comparable embeddings. This model is for the workstation experiment; its 418M parameters make Nano deployment a separate engineering question.
 
 ### Source and model terms
