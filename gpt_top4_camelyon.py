@@ -208,7 +208,7 @@ def run(args, client=None):
         response = client.responses.create(
             model=args.model,
             input=[{'role': 'user', 'content': request_content(files)}],
-            max_output_tokens=8,
+            max_output_tokens=16,  # Responses API minimum; prompt still asks for YES or NO only.
             store=False,
         )
         raw = (response.output_text or '').strip()

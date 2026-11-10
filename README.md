@@ -145,7 +145,8 @@ the 20-slide Qwen test. For each slide it reconstructs four 1,024 × 1,024
 level-0 patches, resizes each to 512 × 512 with `cv2.INTER_AREA`, and sends
 the four separate PNGs in one Responses API request. It asks the same
 zero-shot classification question as Qwen, but now instructs GPT to return
-**exactly YES or NO, without a reason**, and caps output at eight tokens. It sends neither
+**exactly YES or NO, without a reason**, and sets the API's minimum
+16-token output cap. It sends neither
 the mask, slide class, score, nor filename. The mask is read from the recorded
 ranking report only to evaluate the answer afterward. The script defaults to
 one normal and one tumor slide so a first run is just two API requests.
