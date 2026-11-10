@@ -105,7 +105,25 @@ Open `camelyon16_sanity_check.ipynb` in JupyterLab or VS Code and select a Pytho
 
 The notebook already contains outputs from `normal_108` and `tumor_091`. On rerun it picks the first completed slide of each class, opens matching TIFF masks, displays the lowest pyramid level, and shows a native-resolution patch centered on a real XML tumor contour. It only reads a small overview and patch, never the full gigapixel image. The red overlay is the source mask label 2. For quantitative evaluation, use native level-0 mask pixels; thumbnail resizing can create intermediate values.
 
-For the next ranking experiment, [CONCH-Z](https://huggingface.co/MahmoodLab/CONCH-Z) can compare histology patches with text prompts; access to its weights is gated. `prompts_camelyon16.json` contains paired tumor/normal templates and a proposed score. We will compare top-K selected patches with the tumor masks before sending those patches to GPT. The current `wsi_demo.py` is the earlier CMU-1 pipeline and is **not yet** an evaluator for CAMELYON16 masks.
+`camelyon_conchz_pilot.py` performs a small training-free ranking check with [CONCH-Z](https://huggingface.co/MahmoodLab/CONCH-Z). The access gate must be accepted by each user. `prompts_camelyon16.json` supplies paired tumor/normal prompts. The current `wsi_demo.py` is the earlier CMU-1 pipeline and does not evaluate CAMELYON16 masks.
+
+### CONCH-Z patch ranking pilot
+
+After downloading the gated model outside Git, run from this directory:
+
+```bash
+hf download MahmoodLab/CONCH-Z \
+  --revision 60211fced9c25a014494e248eedb6a6be80109f7 \
+  --local-dir /net/dsp/yyan7_vlm3d/vlm3d-challenge2026/conch_z_ppaul11
+python camelyon_conchz_pilot.py \
+  --data /net/dsp/yyan7_vlm3d/vlm3d-challenge2026/camelyon16_subset_ppaul11 \
+  --model /net/dsp/yyan7_vlm3d/vlm3d-challenge2026/conch_z_ppaul11 \
+  --slides normal_108 tumor_091 --candidates 128 --top-k 8 --device cuda:0
+```
+
+The script makes a 1,024-pixel level-0 grid, filters positions using an HSV and morphology thumbnail mask, and takes a fixed spatially spread shortlist. CONCH-Z encodes the shortlisted RGB patches with its official 448-pixel transform and the paired text prompts. It ranks by tumor-class cosine similarity minus normal-class cosine similarity, then reads the provided **native level-0** masks to count tumor-overlapping candidates and selected patches. A fixed-seed random top-K sample and the random expectation provide simple checks. The JSON report records all candidate coordinates, scores, and mask overlap; JPEGs show the selected real patches. Output goes to the ignored `outputs/camelyon_conchz_pilot/` directory.
+
+The shortlist can miss a small tumor, so the report distinguishes candidate recall from ranking quality. Scores are uncalibrated similarity margins; a normal slide has no positive tumor mask and the mask cannot establish whether any high-ranking patch would be a false clinical diagnosis. The recorded two-pair results and selected patch montages are in [`examples/conchz_pilot/`](examples/conchz_pilot/README.md). This tiny size-selected subset is for pipeline development, not an accuracy claim. GPT and Nano are outside this pilot.
 
 ### Getting CONCH-Z access
 

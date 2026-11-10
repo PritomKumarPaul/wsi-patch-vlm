@@ -17,6 +17,6 @@
       "non-metastatic lymph node tissue"
     ]
   },
-  "selection_score": "Mean tumor-template cosine similarity minus mean normal-template cosine similarity; rank tissue patches by this margin.",
+  "selection_score": "For each class, average its normalized synonym/template text embeddings and normalize that average. Rank tissue patches by cosine to tumor class embedding minus cosine to normal class embedding.",
   "evaluation": "At fixed top-K, report the fraction of positive slides with at least one selected patch overlapping the tumor mask, patch precision among selected patches, and the same metrics for a spatial/random baseline. Normal slides have no tumor mask positives."
 }
